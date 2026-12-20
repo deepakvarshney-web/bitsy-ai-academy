@@ -166,6 +166,8 @@ table{border-collapse:collapse;border:1px solid var(--edge);background:var(--car
 .thumb{width:54px;height:54px;background:#ffffff;border:1px solid var(--edge);border-radius:8px;fill:var(--lc);display:block}
 .near,.gallery{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.near div,.gallery div{display:flex;flex-direction:column;align-items:center;gap:2px}.near small,.gallery small{font-size:12px;color:var(--soft);max-width:110px;text-align:center}
 @media(max-width:700px){.ready{grid-template-columns:1fr}}
+.tested{margin-top:10px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:12px;padding:10px 14px;font-size:16px;color:#312e81}.tested b{color:#4f46e5}
+.explain{border-top:1px solid var(--edge);padding-top:12px;margin-top:12px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -252,7 +254,7 @@ window.LEVELS.push({
       choices: [`Unsupervised learning`, `Supervised learning`, `Reinforcement learning`, `Clustering`, `Not learning at all, just rules`],
       a: 1,
       hint: `Did a human supply the answers with the photos?`,
-      why: `Every photo comes with a label (the stamp), like flashcards with answers on the back. That is supervised learning. With no stamps it would be unsupervised.`
+      why: `Every photo comes with a label (the stamp), like flashcards with answers on the back. That is supervised learning. With no stamps it would be unsupervised.`, tested: "Supervised learning means every example comes with its correct answer, the label. Labels are the teacher; no labels means no supervision."
     },
     {
       d: 1,
@@ -261,7 +263,7 @@ window.LEVELS.push({
       choices: [`Is this email spam or not spam?`, `Which of 3 fruits is in the photo?`, `Is the review happy or angry?`, `How many minutes will Pixel nap tonight?`, `Is this a cat or a dog?`],
       a: 3,
       hint: `Regression means "how much?" Look for the one whose answer is an amount.`,
-      why: `Minutes of napping is an amount on a scale (45, 90, 120.5...). The other four each pick a bucket from a short list, which is classification.`
+      why: `Minutes of napping is an amount on a scale (45, 90, 120.5...). The other four each pick a bucket from a short list, which is classification.`, tested: "Regression predicts an amount on a scale, classification picks from a short list. Ask: how much, or which bucket?"
     },
     {
       d: 2,
@@ -270,7 +272,7 @@ window.LEVELS.push({
       choices: [`Features: Age and Species. Label: Weight.`, `Features: Weight. Labels: Age and Species.`, `Features: Name, Age, Species, Weight. Label: none.`, `Features: Name. Label: Weight.`, `Features: Age. Labels: Species and Weight.`],
       a: 0,
       hint: `Label = the thing you want to predict. Features = the clues you're given.`,
-      why: `We want to guess Weight, so Weight is the label. Age and Species are the clues, so they're features. (Name tells nothing about weight; a good model would ignore it.)`
+      why: `We want to guess Weight, so Weight is the label. Age and Species are the clues, so they're features. (Name tells nothing about weight; a good model would ignore it.)`, tested: "Features are the clues fed in; the label is the thing to predict. Pick the label first, and the other useful columns are features."
     },
     {
       d: 2,
@@ -279,7 +281,7 @@ window.LEVELS.push({
       choices: [`Supervised classification`, `Supervised regression`, `Unsupervised learning (clustering)`, `Reinforcement learning`, `It can't be learning because there are no labels`],
       a: 2,
       hint: `Nobody gave names for the piles, and there are no points either.`,
-      why: `No labels and no reward: the model just groups similar things. That is unsupervised learning, specifically clustering.`
+      why: `No labels and no reward: the model just groups similar things. That is unsupervised learning, specifically clustering.`, tested: "Unsupervised learning finds structure without answers, like grouping similar songs (clustering). No labels and no rewards means unsupervised."
     },
     {
       d: 2,
@@ -288,7 +290,7 @@ window.LEVELS.push({
       choices: [`Correct: any numeric label means regression.`, `Correct, because the output is between 0 and 1.`, `Wrong: it's unsupervised, because spam has no labels.`, `Wrong: it's reinforcement learning, because 1 is a reward.`, `Wrong: it's classification. The 1 and 0 are just names for two buckets.`],
       a: 4,
       hint: `Does "1" mean "more email" or just "the spam bucket"?`,
-      why: `The task is "which bucket?" The 0/1 are name tags (like jersey numbers). The labels exist, so it's supervised, and it's classification. Storing a category as a number does not make it regression.`
+      why: `The task is "which bucket?" The 0/1 are name tags (like jersey numbers). The labels exist, so it's supervised, and it's classification. Storing a category as a number does not make it regression.`, tested: "Storing categories as 0 and 1 does not make them amounts. The task type depends on what you predict (a bucket), not how it is stored."
     },
     {
       d: 3,
@@ -297,7 +299,7 @@ window.LEVELS.push({
       choices: [`7`, `20`, `23`, `21`, `30`],
       a: 3,
       hint: `Find w and b by hand: how much does y grow when x goes up by 1?`,
-      why: `y rises by 2 each time x rises by 1, so w = 2. At x = 1: 2 + b = 3, so b = 1. Check x = 3: 2×3 + 1 = 7 ✓. Then model(10) = 2×10 + 1 = 21.`
+      why: `y rises by 2 each time x rises by 1, so w = 2. At x = 1: 2 + b = 3, so b = 1. Check x = 3: 2×3 + 1 = 7 ✓. Then model(10) = 2×10 + 1 = 21.`, tested: "A model w * x + b is a line, and training means finding w (steepness) and b (starting level) from data. Two points pin down both dials."
     },
     {
       d: 3,
@@ -306,7 +308,7 @@ window.LEVELS.push({
       choices: [`3`, `2`, `4`, `5`, `1`],
       a: 0,
       hint: `For each: are the correct answers supplied with the examples? Regression counts as supervised too.`,
-      why: `(a) labeled prices: supervised. (b) no labels: unsupervised. (c) reward only: reinforcement. (d) labeled: supervised. (e) labeled grades (regression): supervised. So (a), (d), (e) = 3.`
+      why: `(a) labeled prices: supervised. (b) no labels: unsupervised. (c) reward only: reinforcement. (d) labeled: supervised. (e) labeled grades (regression): supervised. So (a), (d), (e) = 3.`, tested: "Supervised learning has labeled answers, unsupervised finds groups, reinforcement learns from rewards. Sort each job by the feedback the learner gets."
     },
     {
       d: 3,
@@ -315,11 +317,12 @@ window.LEVELS.push({
       choices: [`0.0`, `25.0`, `100.0`, `10.0`, `40.0`],
       a: 4,
       hint: `First find guess. Then add up how far each label is from it.`,
-      why: `guess = 100 ÷ 4 = 25. Distances: |10−25| = 15, |20−25| = 5, |30−25| = 5, |40−25| = 15. Total = 15+5+5+15 = 40.0.`
+      why: `guess = 100 ÷ 4 = 25. Distances: |10−25| = 15, |20−25| = 5, |30−25| = 5, |40−25| = 15. Total = 15+5+5+15 = 40.0.`, tested: "The plain average is the simplest model, and total miss measures how good any model is. A real model has to beat this baseline to be worth anything."
     }
   ],
-  expert: {"q": "A model <code>w * x + b</code> is trained until it fits both pairs (2, 7) and (5, 16) <b>exactly</b>, filling in the <code>???</code> dials. It is then used on six new houses, and a price over 12 counts as the bucket &quot;expensive&quot;. What does the last line print? (<code>errs</code> adds up the price misses, <code>wrong</code> counts houses put in the wrong bucket.)", "code": "w = ???   # set by training\nb = ???   # set by training\nhouses = [(1, 4), (2, 8), (3, 13), (4, 13), (5, 17), (6, 25)]   # (size, true price)\nerrs = 0\nwrong = 0\nfor x, y in houses:\n    p = w * x + b\n    errs += abs(p - y)\n    if (p > 12) != (y > 12):\n        wrong += 1\nprint(errs, wrong)", "choices": ["11 1", "11 0", "17 2", "11 2", "5 1"], "a": 0, "hint": "Find w and b first from the two pairs, then trace each house.", "why": "From (2, 7) and (5, 16): w = (16 − 7) ÷ 3 = 3 and b = 7 − 6 = 1. Predictions: 4, 7, 10, 13, 16, 19 against true 4, 8, 13, 13, 17, 25: misses 0+1+3+0+1+6 = 11. Buckets (over 12?): only house 3 flips (predicted 10, true 13), so wrong = 1. Prints 11 1. (House 6 is a big miss but still lands in the right bucket.)"},
-  cheat: `AI finds patterns from labeled or unlabeled examples; regression = how much, classification = which bucket.`
+  expert: {"q": "A model <code>w * x + b</code> is trained until it fits both pairs (2, 7) and (5, 16) <b>exactly</b>, filling in the <code>???</code> dials. It is then used on six new houses, and a price over 12 counts as the bucket &quot;expensive&quot;. What does the last line print? (<code>errs</code> adds up the price misses, <code>wrong</code> counts houses put in the wrong bucket.)", "code": "w = ???   # set by training\nb = ???   # set by training\nhouses = [(1, 4), (2, 8), (3, 13), (4, 13), (5, 17), (6, 25)]   # (size, true price)\nerrs = 0\nwrong = 0\nfor x, y in houses:\n    p = w * x + b\n    errs += abs(p - y)\n    if (p > 12) != (y > 12):\n        wrong += 1\nprint(errs, wrong)", "choices": ["11 1", "11 0", "17 2", "11 2", "5 1"], "a": 0, "hint": "Find w and b first from the two pairs, then trace each house.", "why": "From (2, 7) and (5, 16): w = (16 − 7) ÷ 3 = 3 and b = 7 − 6 = 1. Predictions: 4, 7, 10, 13, 16, 19 against true 4, 8, 13, 13, 17, 25: misses 0+1+3+0+1+6 = 11. Buckets (over 12?): only house 3 flips (predicted 10, true 13), so wrong = 1. Prints 11 1. (House 6 is a big miss but still lands in the right bucket.)", tested: "Training = finding w and b from data. A small price miss can still flip a bucket, which is why regression and classification are judged differently."},
+  cheat: `AI finds patterns from labeled or unlabeled examples; regression = how much, classification = which bucket.`,
+  explain: [{"q":"How is learning from examples different from writing rules by hand, and what are the model's dials?","a":"Model finds the pattern from solved examples · weights and bias are dials · training sets them from data"},{"q":"Why can a model with a big price miss still put a house in the right bucket?","a":"Price is judged by how far off · bucket only by which side of the line · a big miss on the same side changes nothing"}]
 });
 
 /* ============ LEVEL 2 ============ */
@@ -395,7 +398,7 @@ window.LEVELS.push({
       choices: [`[1, 1, 0, 3]`, `[3, 1, 0, 1]`, `[1, 0, 1, 3]`, `[0, 1, 0, 3]`, `[1, 0, 1, 1]`],
       a: 2,
       hint: `Go spot by spot in the stated order.`,
-      why: `Cheese yes → 1. Pepperoni no → 0. Mushroom yes → 1. Slices → 3. So [1, 0, 1, 3].`
+      why: `Cheese yes → 1. Pepperoni no → 0. Mushroom yes → 1. Slices → 3. So [1, 0, 1, 3].`, tested: "A vector is an ordered list where each spot always means the same feature, so yes/no clues become 1 and 0 in a fixed order."
     },
     {
       d: 1,
@@ -404,7 +407,7 @@ window.LEVELS.push({
       choices: [`[0, 1, 0]`, `[1, 0, 0]`, `[0, 0, 1]`, `[1]`, `[1, 1, 1]`],
       a: 0,
       hint: `Exactly one switch on, in black's position.`,
-      why: `Black is 2nd in the order, so the 2nd spot is 1 and the others 0: [0, 1, 0].`
+      why: `Black is 2nd in the order, so the 2nd spot is 1 and the others 0: [0, 1, 0].`, tested: "One-hot encoding gives each category its own 0/1 switch with exactly one switch on, so no color looks bigger than another."
     },
     {
       d: 2,
@@ -413,7 +416,7 @@ window.LEVELS.push({
       choices: [`[4, 6, 11]`, `[3, 4, 6]`, `[5, 6, 8]`, `[6, 9, 15]`, `[2, 6, 10]`],
       a: 3,
       hint: `Divide each spot by the matching spot of [2, 3, 5]. Are all the answers equal?`,
-      why: `[6, 9, 15] ÷ [2, 3, 5] = 3, 3, 3 ✓. [4, 6, 11] gives 2, 2, 2.2; [3, 4, 6] gives 1.5, 1.33, 1.2; [5, 6, 8] gives 2.5, 2, 1.6; [2, 6, 10] gives 1, 2, 2.`
+      why: `[6, 9, 15] ÷ [2, 3, 5] = 3, 3, 3 ✓. [4, 6, 11] gives 2, 2, 2.2; [3, 4, 6] gives 1.5, 1.33, 1.2; [5, 6, 8] gives 2.5, 2, 1.6; [2, 6, 10] gives 1, 2, 2.`, tested: "Same proportions means one vector is a multiple of the other: every spot scales by the same factor. Check the ratio spot by spot."
     },
     {
       d: 2,
@@ -422,7 +425,7 @@ window.LEVELS.push({
       choices: [`5`, `25`, `7`, `13`, `19`],
       a: 1,
       hint: `Difference on each spot, square it, then add.`,
-      why: `(4−1)² + (6−2)² + (3−3)² = 9 + 16 + 0 = 25. (5 is the plain distance √25, not the squared one.)`
+      why: `(4−1)² + (6−2)² + (3−3)² = 9 + 16 + 0 = 25. (5 is the plain distance √25, not the squared one.)`, tested: "Squared distance adds up the squared gap at each spot. It measures how different two examples are, and the nearest neighbor has the smallest."
     },
     {
       d: 2,
@@ -431,7 +434,7 @@ window.LEVELS.push({
       choices: [`100%`, `91.7%`, `83.3%`, `80%`, `75%`],
       a: 4,
       hint: `Identical vectors must get the identical answer. Which label wins in each group?`,
-      why: `Group A: best answer "cat" → 3 right. Group B: best "dog" → 3 right. The 3 unique pets can all be right → 3. Total 9 of 12 = 75%.`
+      why: `Group A: best answer "cat" → 3 right. Group B: best "dog" → 3 right. The 3 unique pets can all be right → 3. Total 9 of 12 = 75%.`, tested: "Identical features force identical predictions, so accuracy has a ceiling. The best a model can do in each identical group is pick its majority label."
     },
     {
       d: 3,
@@ -440,7 +443,7 @@ window.LEVELS.push({
       choices: [`P2 with dollars, P1 with thousands`, `P1 with both`, `P2 with both`, `P1 with dollars, P2 with thousands`, `A tie in both`],
       a: 0,
       hint: `Compute four squared distances, one per pair and per unit choice.`,
-      why: `Dollars: Q–P1 = 0² + 1000² = 1,000,000; Q–P2 = 30² + 0 = 900 → P2. Thousands: Q–P1 = 0 + 1² = 1; Q–P2 = 900 → P1. The answer flips with units.`
+      why: `Dollars: Q–P1 = 0² + 1000² = 1,000,000; Q–P2 = 30² + 0 = 900 → P2. Thousands: Q–P1 = 0 + 1² = 1; Q–P2 = 900 → P1. The answer flips with units.`, tested: "Nearest neighbor depends on units: big-number features dominate the distance. Changing units can flip who is nearest, so scale features first."
     },
     {
       d: 3,
@@ -449,7 +452,7 @@ window.LEVELS.push({
       choices: [`3`, `2`, `6`, `12`, `9`],
       a: 2,
       hint: `vecs is the one-hot list. How far apart (squared) are two different one-hot vectors? How many pairs are there?`,
-      why: `Each color is one-hot: [1,0,0], [0,1,0], [0,0,1]. Any two differ in 2 spots, each difference ±1 squared = 1, so squared distance = 2. Pairs with i < j: 3. Total = 3×2 = 6.`
+      why: `Each color is one-hot: [1,0,0], [0,1,0], [0,0,1]. Any two differ in 2 spots, each difference ±1 squared = 1, so squared distance = 2. Pairs with i < j: 3. Total = 3×2 = 6.`, tested: "Different one-hot vectors always differ in exactly two spots, so every pair of colors is equally far apart. One-hot treats categories as equally different."
     },
     {
       d: 3,
@@ -458,11 +461,12 @@ window.LEVELS.push({
       choices: [`9`, `15`, `12`, `18`, `21`],
       a: 1,
       hint: `Find the scaling factor from the spots you know fully: 20 and 5.`,
-      why: `20 ÷ 5 = 4, so the first vector is 4× the second. x = 4×3 = 12, and 12 = 4×y gives y = 3. So x + y = 15. Check: [12, 12, 20] = 4×[3, 3, 5] ✓.`
+      why: `20 ÷ 5 = 4, so the first vector is 4× the second. x = 4×3 = 12, and 12 = 4×y gives y = 3. So x + y = 15. Check: [12, 12, 20] = 4×[3, 3, 5] ✓.`, tested: "Same proportions means one constant multiplier across all spots. Find it from the spot where both numbers are known, then fill in the rest."
     }
   ],
-  expert: {"q": "Each toy is a vector [red, green, blue, height÷s], using one-hot color and height in cm divided by a scaling number <code>s</code>. The query toy is Q = red, 170 cm. The candidates are A = red, 190 cm; B = blue, 175 cm; C = green, 180 cm. What is the smallest whole number <code>s</code> that makes <b>A</b> the nearest neighbor of Q (smallest squared distance)?", "code": "", "choices": ["10", "12", "14", "13", "20"], "a": 2, "hint": "Write each squared distance as (color part) + (height gap ÷ s)².", "why": "Squared distances: A = 400/s², B = 2 + 25/s², C = 2 + 100/s² (a different color costs 2 from the one-hot spots). A beats C when s² &gt; 150, and beats B when s² &gt; 187.5. Both are needed, so s ≥ 14 (13² = 169 is too small; checking only C would wrongly give 13)."},
-  cheat: `Features become vectors (order matters); same proportions = multiple; distance² = sum of squared differences; scale units.`
+  expert: {"q": "Each toy is a vector [red, green, blue, height÷s], using one-hot color and height in cm divided by a scaling number <code>s</code>. The query toy is Q = red, 170 cm. The candidates are A = red, 190 cm; B = blue, 175 cm; C = green, 180 cm. What is the smallest whole number <code>s</code> that makes <b>A</b> the nearest neighbor of Q (smallest squared distance)?", "code": "", "choices": ["10", "12", "14", "13", "20"], "a": 2, "hint": "Write each squared distance as (color part) + (height gap ÷ s)².", "why": "Squared distances: A = 400/s², B = 2 + 25/s², C = 2 + 100/s² (a different color costs 2 from the one-hot spots). A beats C when s² &gt; 150, and beats B when s² &gt; 187.5. Both are needed, so s ≥ 14 (13² = 169 is too small; checking only C would wrongly give 13).", tested: "Feature scaling decides who counts as near. The scale s balances color gaps against height gaps, and a neighbor must beat every rival, not just one."},
+  cheat: `Features become vectors (order matters); same proportions = multiple; distance² = sum of squared differences; scale units.`,
+  explain: [{"q":"Why do we turn colors into one-hot vectors instead of numbering them 1, 2, 3?","a":"Numbers imply order and size · one-hot gives each color its own switch · no color looks bigger or closer"},{"q":"Why can changing units, like dollars to thousands, change which neighbor is nearest?","a":"Distance adds squared gaps · big-number features dominate · scaling puts features on similar ranges"}]
 });
 
 /* ============ LEVEL 3 ============ */
@@ -537,7 +541,7 @@ window.LEVELS.push({
       choices: [`14`, `45`, `20`, `23`, `9`],
       a: 3,
       hint: `Multiply matching spots, then add.`,
-      why: `2×4 + 3×5 = 8 + 15 = 23.`
+      why: `2×4 + 3×5 = 8 + 15 = 23.`, tested: "A dot product multiplies matching spots and adds them, like a bill of price times quantity. It turns two vectors into one number."
     },
     {
       d: 1,
@@ -546,7 +550,7 @@ window.LEVELS.push({
       choices: [`(23, 34)`, `(17, 39)`, `(11, 18)`, `(7, 11)`, `(56, 78)`],
       a: 1,
       hint: `One dot product per row.`,
-      why: `Row 1: 1×5 + 2×6 = 17. Row 2: 3×5 + 4×6 = 15 + 24 = 39. So (17, 39). (23, 34) comes from using columns instead of rows.`
+      why: `Row 1: 1×5 + 2×6 = 17. Row 2: 3×5 + 4×6 = 15 + 24 = 39. So (17, 39). (23, 34) comes from using columns instead of rows.`, tested: "Matrix times vector is one dot product per row (not column), stacked into a new vector."
     },
     {
       d: 2,
@@ -555,7 +559,7 @@ window.LEVELS.push({
       choices: [`4`, `5`, `6`, `8`, `7`],
       a: 4,
       hint: `Bitsy's row dotted with the Movie 2 column.`,
-      why: `[1, 0, 2] · (1, 4, 3) = 1×1 + 0×4 + 2×3 = 1 + 0 + 6 = 7. (4 is her Movie 1 score.)`
+      why: `[1, 0, 2] · (1, 4, 3) = 1×1 + 0×4 + 2×3 = 1 + 0 + 6 = 7. (4 is her Movie 1 score.)`, tested: "Each entry of a matrix product is one row dotted with one column. Rows hold one thing (users), columns another (movies); match them up."
     },
     {
       d: 2,
@@ -564,7 +568,7 @@ window.LEVELS.push({
       choices: [`6`, `3`, `5`, `2`, `4`],
       a: 0,
       hint: `In T, the FIRST index is the column number c of M. Which entry of M does T[2][1] come from?`,
-      why: `T[2][1] means c = 2, r = 1, so it's M[1][2] = 6 (the last entry of the second row). Counting from 0.`
+      why: `T[2][1] means c = 2, r = 1, so it's M[1][2] = 6 (the last entry of the second row). Counting from 0.`, tested: "The transpose flips rows into columns, so entry [r][c] moves to [c][r]. Read indices carefully: first picks the row, second the column, both from 0."
     },
     {
       d: 2,
@@ -573,7 +577,7 @@ window.LEVELS.push({
       choices: [`[[3, 7], [2, 5]]`, `[[2, 3], [5, 7]]`, `[[5, 2], [7, 3]]`, `[[7, 3], [5, 2]]`, `[[2, 5], [3, 7]]`],
       a: 2,
       hint: `Which input does each column belong to? Swap the columns, not the rows.`,
-      why: `Column 1 was for a, column 2 for b. Now the first input is b, so put the old column 2 first: [[5, 2], [7, 3]]. Check: 5b + 2a ✓ and 7b + 3a ✓.`
+      why: `Column 1 was for a, column 2 for b. Now the first input is b, so put the old column 2 first: [[5, 2], [7, 3]]. Check: 5b + 2a ✓ and 7b + 3a ✓.`, tested: "A matrix's columns match its inputs, so reordering the inputs means reordering the columns. Each column says what that input contributes."
     },
     {
       d: 3,
@@ -582,7 +586,7 @@ window.LEVELS.push({
       choices: [`(2, 6)`, `(−1, −3)`, `(0, 0)`, `(5, 10)`, `(7, 21)`],
       a: 3,
       hint: `Second output = 3 × (x + 2y) always. Which pair breaks that?`,
-      why: `Second output is 3×(first output) always. (2,6), (−1,−3), (0,0), (7,21) all obey this. (5, 10) has 10 ≠ 15, so it can never appear.`
+      why: `Second output is 3×(first output) always. (2,6), (−1,−3), (0,0), (7,21) all obey this. (5, 10) has 10 ≠ 15, so it can never appear.`, tested: "If one output is always a multiple of another, some output pairs are impossible and the machine cannot be undone. Information was lost."
     },
     {
       d: 3,
@@ -591,7 +595,7 @@ window.LEVELS.push({
       choices: [`[3, 4]`, `[-3, -4]`, `[-4, 3]`, `[4, -3]`, `[4, 3]`],
       a: 1,
       hint: `Do 4 passes by hand; notice it returns to the start. Then use 10 mod 4.`,
-      why: `Cycle: (3,4) → (−4,3) → (−3,−4) → (4,−3) → (3,4). Period 4. 10 = 4×2 + 2, so it's the same as 2 passes: (−3, −4).`
+      why: `Cycle: (3,4) → (−4,3) → (−3,−4) → (4,−3) → (3,4). Period 4. 10 = 4×2 + 2, so it's the same as 2 passes: (−3, −4).`, tested: "Repeating a matrix can cycle back home. Find the period, then use the remainder to skip ahead instead of running every pass."
     },
     {
       d: 3,
@@ -600,11 +604,12 @@ window.LEVELS.push({
       choices: [`(−3, 1)`, `(0, 0)`, `(1, −3)`, `(3, 1)`, `(1, 3)`],
       a: 4,
       hint: `Compute each path carefully, one step at a time.`,
-      why: `Pixel: S (3,1) → (6,1); R → (−1, 6). Bitsy: R (3,1) → (−1, 3); S → (−2, 3). Difference: (−1−(−2), 6−3) = (1, 3). Order matters.`
+      why: `Pixel: S (3,1) → (6,1); R → (−1, 6). Bitsy: R (3,1) → (−1, 3); S → (−2, 3). Difference: (−1−(−2), 6−3) = (1, 3). Order matters.`, tested: "Order matters: stretch-then-turn differs from turn-then-stretch. Matrix steps do not swap freely, so the sequence changes the result."
     }
   ],
-  expert: {"q": "One <b>move</b> is two steps in this order: first the shear (x, y) → (x + y, y), <i>then</i> the turn (x, y) → (−y, x). Pixel starts at (3, 5) and does the whole move <b>100 times</b>. What is x + y at the end?", "code": "", "choices": ["-1", "8", "3", "13", "-3"], "a": 4, "hint": "Do the move a few times from (3, 5) and look for the point where you come back to the start.", "why": "One move sends (x, y) to (−y, x + y). From (3, 5): (−5, 8), (−8, 3), (−3, −5), (5, −8), (8, −3), (3, 5). Back home after 6 moves, so 100 moves = 16 full cycles (96) plus 4 more, which lands on (5, −8): x + y = −3. (Turning first and shearing second gives −1; guessing a 4-cycle gives 8.)"},
-  cheat: `Dot product = multiply matches, add. Matrix = stack of dot products; order and dependent rows matter.`
+  expert: {"q": "One <b>move</b> is two steps in this order: first the shear (x, y) → (x + y, y), <i>then</i> the turn (x, y) → (−y, x). Pixel starts at (3, 5) and does the whole move <b>100 times</b>. What is x + y at the end?", "code": "", "choices": ["-1", "8", "3", "13", "-3"], "a": 4, "hint": "Do the move a few times from (3, 5) and look for the point where you come back to the start.", "why": "One move sends (x, y) to (−y, x + y). From (3, 5): (−5, 8), (−8, 3), (−3, −5), (5, −8), (8, −3), (3, 5). Back home after 6 moves, so 100 moves = 16 full cycles (96) plus 4 more, which lands on (5, −8): x + y = −3. (Turning first and shearing second gives −1; guessing a 4-cycle gives 8.)", tested: "Combine two steps into one move, then hunt for the cycle length and reduce 100 repeats with a remainder. Doing the steps in the other order gives a different answer."},
+  cheat: `Dot product = multiply matches, add. Matrix = stack of dot products; order and dependent rows matter.`,
+  explain: [{"q":"What does a dot product measure, and how does a matrix use it?","a":"Multiply matching spots and add · one number summary · matrix does one dot product per row"},{"q":"Why does the order of two steps, like turn then stretch, change the final result?","a":"Each step changes the numbers the next one sees · matrix steps do not swap · only special points agree"}]
 });
 
 /* ============ LEVEL 4 ============ */
@@ -680,7 +685,7 @@ window.LEVELS.push({
       choices: [`8`, `9`, `7.5`, `10`, `40`],
       a: 0,
       hint: `Add them up, then divide by how many there are.`,
-      why: `6+8+9+10+7 = 40. 40 ÷ 5 = 8. (40 is just the sum.)`
+      why: `6+8+9+10+7 = 40. 40 ÷ 5 = 8. (40 is just the sum.)`, tested: "The mean is the fair share: add everything, divide by how many."
     },
     {
       d: 1,
@@ -689,7 +694,7 @@ window.LEVELS.push({
       choices: [`1`, `3`, `8`, `7`, `9`],
       a: 3,
       hint: `Sort first, then take the middle.`,
-      why: `Sorted: 1, 3, 7, 9, 20. Middle (3rd of 5) is 7. (8 is the mean; 1 is the middle of the unsorted list.)`
+      why: `Sorted: 1, 3, 7, 9, 20. Middle (3rd of 5) is 7. (8 is the mean; 1 is the middle of the unsorted list.)`, tested: "The median is the middle of the sorted list, so sort first. It depends on order, not on how large the values are."
     },
     {
       d: 2,
@@ -698,7 +703,7 @@ window.LEVELS.push({
       choices: [`Mean rises by 4 and median rises by 4`, `Mean rises by 20 and median stays the same`, `Mean rises by 4 and median stays the same`, `Mean stays the same and median rises by 4`, `Mean rises by 20 and median rises by 20`],
       a: 2,
       hint: `The sum goes up by 20, but that's shared among 5 scores. And the middle value?`,
-      why: `New sum = 390, mean = 78, up by 20÷5 = 4. Sorted list 70, 72, 74, 76, 98: the middle is still 74. Outliers pull the mean, not the median.`
+      why: `New sum = 390, mean = 78, up by 20÷5 = 4. Sorted list 70, 72, 74, 76, 98: the middle is still 74. Outliers pull the mean, not the median.`, tested: "An outlier drags the mean but barely moves the median, so the median is the robust summary."
     },
     {
       d: 2,
@@ -707,7 +712,7 @@ window.LEVELS.push({
       choices: [`40.0`, `8.0`, `10.0`, `2.83`, `4.0`],
       a: 1,
       hint: `That's the variance. Find m first.`,
-      why: `m = 25 ÷ 5 = 5. Squared gaps: 16, 4, 0, 4, 16. Sum = 40. Divide by 5: 8.0. (10.0 would be dividing by 4; 2.83 is the SD.)`
+      why: `m = 25 ÷ 5 = 5. Squared gaps: 16, 4, 0, 4, 16. Sum = 40. Divide by 5: 8.0. (10.0 would be dividing by 4; 2.83 is the SD.)`, tested: "Variance is the average squared distance from the mean: square the gaps, add, divide by the count. The SD is its square root."
     },
     {
       d: 2,
@@ -716,7 +721,7 @@ window.LEVELS.push({
       choices: [`16`, `1.5`, `8`, `2.5`, `2`],
       a: 4,
       hint: `z = (x − mean) ÷ SD.`,
-      why: `(86 − 70) ÷ 8 = 16 ÷ 8 = 2. (16 is only the distance from the mean; you must divide by the SD.)`
+      why: `(86 − 70) ÷ 8 = 16 ÷ 8 = 2. (16 is only the distance from the mean; you must divide by the SD.)`, tested: "A z-score counts how many SDs a value sits from the mean: (x - mean) / SD. It puts different scales on one fair ruler."
     },
     {
       d: 3,
@@ -725,7 +730,7 @@ window.LEVELS.push({
       choices: [`Pixel's guess has the smaller total absolute error and the smaller total squared error.`, `Bitsy's guess has the smaller total absolute error and the smaller total squared error.`, `Pixel has the smaller total absolute error; Bitsy has the smaller total squared error.`, `Bitsy has the smaller total absolute error; Pixel has the smaller total squared error.`, `They tie on both totals.`],
       a: 2,
       hint: `Compute |value − guess| and (value − guess)² for each guess.`,
-      why: `Guess 3: abs = 2+1+0+7+11 = 21; sq = 4+1+0+49+121 = 175. Guess 6: abs = 5+4+3+4+8 = 24; sq = 25+16+9+16+64 = 130. Pixel guessed the median (3), Bitsy the mean (30÷5 = 6): median wins absolute, mean wins squared.`
+      why: `Guess 3: abs = 2+1+0+7+11 = 21; sq = 4+1+0+49+121 = 175. Guess 6: abs = 5+4+3+4+8 = 24; sq = 25+16+9+16+64 = 130. Pixel guessed the median (3), Bitsy the mean (30÷5 = 6): median wins absolute, mean wins squared.`, tested: "The mean is the best single guess for squared error, the median for absolute error. The kind of miss you care about picks the summary."
     },
     {
       d: 3,
@@ -734,7 +739,7 @@ window.LEVELS.push({
       choices: [`$0`, `$1`, `$2`, `−$1`, `$3`],
       a: 1,
       hint: `Each face has probability 1/6. Treat odd rolls as a payoff of −2.`,
-      why: `Payoffs: 1→−2, 2→+2, 3→−2, 4→+4, 5→−2, 6→+6. Sum = −2+2−2+4−2+6 = 6. Divide by 6: $1.`
+      why: `Payoffs: 1→−2, 2→+2, 3→−2, 4→+4, 5→−2, 6→+6. Sum = −2+2−2+4−2+6 = 6. Divide by 6: $1.`, tested: "Expected value is each outcome times its chance, added up: the long-run average per play, even if no single play equals it."
     },
     {
       d: 3,
@@ -743,11 +748,12 @@ window.LEVELS.push({
       choices: [`17.0 24.0`, `18.0 72.0`, `17.0 8.0`, `17.0 72.0`, `17.0 216.0`],
       a: 3,
       hint: `Original data: mean 6, variance 8. What do "×3" and "−1" each do to the mean, and to the spread?`,
-      why: `new = 5, 11, 17, 23, 29. Mean = 85 ÷ 5 = 17. Gaps: −12, −6, 0, 6, 12 → squares 144, 36, 0, 36, 144 = 360. 360 ÷ 5 = 72. (Variance 8 × 3² = 72; the −1 shifts the mean but not the spread.)`
+      why: `new = 5, 11, 17, 23, 29. Mean = 85 ÷ 5 = 17. Gaps: −12, −6, 0, 6, 12 → squares 144, 36, 0, 36, 144 = 360. 360 ÷ 5 = 72. (Variance 8 × 3² = 72; the −1 shifts the mean but not the spread.)`, tested: "Shifting every value moves the mean but not the spread; multiplying by k multiplies variance by k squared. Spread ignores a constant shift."
     }
   ],
-  expert: {"q": "Data: 1, 7, 9, 15, 33. Bitsy standardizes the value 33 two ways, always dividing by the count when finding variance: (i) using the mean and SD of <b>all five</b> values, (ii) using the mean and SD of the <b>other four</b> only. What are the two z-scores (rounded to 1 decimal place if needed)?", "code": "", "choices": ["(i) 5 and (ii) 1.8", "(i) 1.8 and (ii) 5", "(i) 1.6 and (ii) 5", "(i) 20 and (ii) 5", "(i) 1.8 and (ii) 25"], "a": 1, "hint": "Find mean and variance for each group separately, and do not forget the square root.", "why": "All five: mean 13, variance (144+36+16+4+400)÷5 = 120, SD ≈ 10.95, so z = 20 ÷ 10.95 ≈ 1.8. The other four: mean 8, variance (49+1+1+49)÷4 = 25, SD 5, so z = 25 ÷ 5 = 5. The outlier inflates its own SD and hides itself (z of only 1.8), which is why we judge it against the rest."},
-  cheat: `Mean uses every size, median uses order; variance = average squared gap; z = (x−mean)÷SD; mean minimizes squared error.`
+  expert: {"q": "Data: 1, 7, 9, 15, 33. Bitsy standardizes the value 33 two ways, always dividing by the count when finding variance: (i) using the mean and SD of <b>all five</b> values, (ii) using the mean and SD of the <b>other four</b> only. What are the two z-scores (rounded to 1 decimal place if needed)?", "code": "", "choices": ["(i) 5 and (ii) 1.8", "(i) 1.8 and (ii) 5", "(i) 1.6 and (ii) 5", "(i) 20 and (ii) 5", "(i) 1.8 and (ii) 25"], "a": 1, "hint": "Find mean and variance for each group separately, and do not forget the square root.", "why": "All five: mean 13, variance (144+36+16+4+400)÷5 = 120, SD ≈ 10.95, so z = 20 ÷ 10.95 ≈ 1.8. The other four: mean 8, variance (49+1+1+49)÷4 = 25, SD 5, so z = 25 ÷ 5 = 5. The outlier inflates its own SD and hides itself (z of only 1.8), which is why we judge it against the rest.", tested: "An outlier inflates the mean and SD it is measured against, hiding itself. Judge a suspect value against the rest of the data."},
+  cheat: `Mean uses every size, median uses order; variance = average squared gap; z = (x−mean)÷SD; mean minimizes squared error.`,
+  explain: [{"q":"Why does one outlier change the mean a lot but the median very little?","a":"Mean uses every value's size · median only uses the middle position · an outlier shifts size, not order"},{"q":"What does a z-score tell you, and why is it a fair way to compare two different tests?","a":"How many SDs from the mean · removes the units and scale · lets different tests share one ruler"}]
 });
 
 </script>
@@ -826,7 +832,7 @@ window.LEVELS.push({
       choices: ["5", "6", "12", "0", "8"],
       a: 1,
       hint: "Multiply each input by its own weight first. Mind the minus sign.",
-      why: "4×2 = 8 and (−1)×3 = −3. Sum 8 − 3 = 5. Add the bias: 5 + 1 = 6. ReLU(6) = 6. Choosing 5 forgets the bias."
+      why: "4×2 = 8 and (−1)×3 = −3. Sum 8 − 3 = 5. Add the bias: 5 + 1 = 6. ReLU(6) = 6. Choosing 5 forgets the bias.", tested: "A neuron computes weights times inputs, adds a bias, then applies an activation. Forgetting the bias or the activation is the classic slip."
     },
     {
       d: 1,
@@ -835,7 +841,7 @@ window.LEVELS.push({
       choices: ["2", "10", "0", "4", "6"],
       a: 4,
       hint: "ReLU turns every negative number into 0 and leaves the others alone.",
-      why: "ReLU gives 0, 0, 4, 0, 2. The sum is 4 + 2 = 6. The raw sum without ReLU would be 2, which is the tempting wrong answer."
+      why: "ReLU gives 0, 0, 4, 0, 2. The sum is 4 + 2 = 6. The raw sum without ReLU would be 2, which is the tempting wrong answer.", tested: "ReLU turns negatives into 0 and passes positives through, so it is a bend, not a plain sum. Apply it to each value before adding."
     },
     {
       d: 2,
@@ -844,7 +850,7 @@ window.LEVELS.push({
       choices: ["0", "6", "3", "12", "−6"],
       a: 0,
       hint: "Work out the score 3x − 12 at BOTH inputs before applying ReLU.",
-      why: "At x = 1: 3 − 12 = −9, ReLU gives 0. At x = 3: 9 − 12 = −3, ReLU gives 0. The output goes 0 to 0, so the change is 0. The raw score changed by 6, but ReLU hid it."
+      why: "At x = 1: 3 − 12 = −9, ReLU gives 0. At x = 3: 9 − 12 = −3, ReLU gives 0. The output goes 0 to 0, so the change is 0. The raw score changed by 6, but ReLU hid it.", tested: "ReLU has a flat zone: while the score stays negative, changing the input changes nothing. The raw score moves but the output does not."
     },
     {
       d: 2,
@@ -853,7 +859,7 @@ window.LEVELS.push({
       choices: ["7", "3", "2", "5", "1"],
       a: 3,
       hint: "Compute h1 and h2 separately. Is either score negative?",
-      why: "h1 = ReLU(4 + 1 − 3) = 2. h2 = ReLU(−4 + 2) = ReLU(−2) = 0. out = 2×2 − 0 + 1 = 5. Forgetting ReLU on h2 gives 7."
+      why: "h1 = ReLU(4 + 1 − 3) = 2. h2 = ReLU(−4 + 2) = ReLU(−2) = 0. out = 2×2 − 0 + 1 = 5. Forgetting ReLU on h2 gives 7.", tested: "A network is neurons feeding neurons. Work layer by layer, applying ReLU at each hidden neuron before passing the value on."
     },
     {
       d: 2,
@@ -862,7 +868,7 @@ window.LEVELS.push({
       choices: ["y = 5x − 1", "y = 6x + 3", "y = 6x + 1", "y = 6x − 2", "y = 5x + 1"],
       a: 2,
       hint: "Substitute h = 2x + 1 into the second rule and expand.",
-      why: "y = 3(2x + 1) − 2 = 6x + 3 − 2 = 6x + 1. Check x = 2: h = 5, y = 13, and 6×2 + 1 = 13. Two linear layers are just one line."
+      why: "y = 3(2x + 1) − 2 = 6x + 3 − 2 = 6x + 1. Check x = 2: h = 5, y = 13, and 6×2 + 1 = 13. Two linear layers are just one line.", tested: "Without activations, stacked layers collapse into one straight line. Depth only helps when there is a bend between layers."
     },
     {
       d: 3,
@@ -871,7 +877,7 @@ window.LEVELS.push({
       choices: ["6", "3", "7", "10", "4"],
       a: 0,
       hint: "Block 2 receives block 1's OUTPUT, not the original 4. And don't forget the + x.",
-      why: "Block 1: F₁(4) = ReLU(8 − 6) = 2, output 4 + 2 = 6. Block 2: F₂(6) = ReLU(−6 + 5) = ReLU(−1) = 0, output 6 + 0 = 6. The answer is 6; F₂ did nothing, so 6 just passed through."
+      why: "Block 1: F₁(4) = ReLU(8 − 6) = 2, output 4 + 2 = 6. Block 2: F₂(6) = ReLU(−6 + 5) = ReLU(−1) = 0, output 6 + 0 = 6. The answer is 6; F₂ did nothing, so 6 just passed through.", tested: "A skip connection adds the input back (x + F(x)), so a block whose F outputs 0 passes x through unchanged."
     },
     {
       d: 3,
@@ -880,7 +886,7 @@ window.LEVELS.push({
       choices: ["35.0", "16.0", "9.0", "7.0", "10.0"],
       a: 3,
       hint: "Track mem after each step. Anything times 0 vanishes, including the whole old memory.",
-      why: "Step 1: 1×10 + 0×5 = 10. Step 2: 0.5×10 + 1×4 = 9. Step 3: 0×9 + 1×7 = 7 (old memory erased). Step 4: 1×7 + 0×9 = 7 (candidate ignored). Prints 7.0 (the 0.5 made it a decimal)."
+      why: "Step 1: 1×10 + 0×5 = 10. Step 2: 0.5×10 + 1×4 = 9. Step 3: 0×9 + 1×7 = 7 (old memory erased). Step 4: 1×7 + 0×9 = 7 (candidate ignored). Prints 7.0 (the 0.5 made it a decimal).", tested: "A gate multiplies by a 0-to-1 knob. Keep controls how much old memory survives, write how much new enters; 0 erases or ignores."
     },
     {
       d: 3,
@@ -889,11 +895,12 @@ window.LEVELS.push({
       choices: ["With ReLU 0; without 0", "With ReLU 6; without 0", "With ReLU 6; without 6", "With ReLU 20; without 0", "With ReLU 20; without 20"],
       a: 1,
       hint: "Without ReLU the three pieces always cancel to the same number. With ReLU, some pieces go silent.",
-      why: "With ReLU: x=1 gives 1; x=2 gives 2; x=4: 4 − 2 = 2; x=5: 5 − 4 = 1; x=8: 8 − 10 + 2 = 0. Total 1+2+2+1+0 = 6. Without ReLU, x − 2(x − 3) + (x − 6) = 0 for every x, so the sum is 0. The bends make the tent."
+      why: "With ReLU: x=1 gives 1; x=2 gives 2; x=4: 4 − 2 = 2; x=5: 5 − 4 = 1; x=8: 8 − 10 + 2 = 0. Total 1+2+2+1+0 = 6. Without ReLU, x − 2(x − 3) + (x − 6) = 0 for every x, so the sum is 0. The bends make the tent.", tested: "Adding shifted ReLUs builds a shape: each one adds a bend at a new point. Bends are how a network makes curved or piecewise outputs."
     }
   ],
-  expert: {"q": "A network has two residual blocks. Block 1: <code>u = x + ReLU(−x)</code>. Block 2: <code>out = u − 2·ReLU(u − 3)</code>. For how many <b>integers x from −5 to 10</b> (both ends included) is the final output <b>exactly 0</b>?", "code": "", "choices": ["1", "2", "7", "6", "8"], "a": 2, "hint": "First find what block 1 does to negative x, then sketch block 2 as a function of u.", "why": "Block 1 gives u = x for x ≥ 0 and u = x + (−x) = 0 for x &lt; 0, so u = max(x, 0). Block 2: out = u for u ≤ 3, and u − 2(u − 3) = 6 − u for u &gt; 3. So out = 0 when u = 0 (x = −5 to 0, six integers) or u = 6 (x = 6). Total 7. (Forgetting block 1's flat part gives only 2.)"},
-  cheat: "Neuron: ReLU(w·x + b). ReLU kills negatives. No activation means layers collapse into one line."
+  expert: {"q": "A network has two residual blocks. Block 1: <code>u = x + ReLU(−x)</code>. Block 2: <code>out = u − 2·ReLU(u − 3)</code>. For how many <b>integers x from −5 to 10</b> (both ends included) is the final output <b>exactly 0</b>?", "code": "", "choices": ["1", "2", "7", "6", "8"], "a": 2, "hint": "First find what block 1 does to negative x, then sketch block 2 as a function of u.", "why": "Block 1 gives u = x for x ≥ 0 and u = x + (−x) = 0 for x &lt; 0, so u = max(x, 0). Block 2: out = u for u ≤ 3, and u − 2(u − 3) = 6 − u for u &gt; 3. So out = 0 when u = 0 (x = −5 to 0, six integers) or u = 6 (x = 6). Total 7. (Forgetting block 1's flat part gives only 2.)", tested: "Trace layered formulas piece by piece: simplify the flat and sloped parts of each block, then combine. A ReLU inside a skip block makes it piecewise."},
+  cheat: "Neuron: ReLU(w·x + b). ReLU kills negatives. No activation means layers collapse into one line.",
+  explain: [{"q":"What does one neuron do with its inputs, and why do we need the bend (ReLU)?","a":"Weights times inputs plus bias · activation reshapes the score · without a bend layers collapse into one line"},{"q":"What does a skip connection or a gate do, and why is that useful?","a":"Skip adds the input back so nothing is lost · gate is a 0 to 1 knob · controls what to keep or write"}]
 });
 
 /* ===================== LEVEL 6: LEARNING ===================== */
@@ -968,7 +975,7 @@ window.LEVELS.push({
       choices: ["5.4", "4.0", "0.4", "4.6", "9"],
       a: 3,
       hint: "First compute the size of the step: rate × slope.",
-      why: "Step = 0.1 × 4 = 0.4. Minus sign: 5 − 0.4 = 4.6. Choosing 5.4 adds instead of subtracts, which walks uphill."
+      why: "Step = 0.1 × 4 = 0.4. Minus sign: 5 − 0.4 = 4.6. Choosing 5.4 adds instead of subtracts, which walks uphill.", tested: "Gradient descent subtracts: new w = w - rate x slope, walking opposite to the way loss rises. Adding walks uphill."
     },
     {
       d: 1,
@@ -977,7 +984,7 @@ window.LEVELS.push({
       choices: ["w = 4; walk down (to smaller w)", "w = 6; stay put", "w = 2; walk down", "w = 4; walk up", "w = 5; walk up"],
       a: 0,
       hint: "Lower loss is better. Which w has the smallest loss?",
-      why: "The smallest loss is 3, at w = 4. From w = 6 (loss 9) the loss falls as w gets smaller (9, 5, 3), so walk toward smaller w. The loss at w = 2 (10) is the worst."
+      why: "The smallest loss is 3, at w = 4. From w = 6 (loss 9) the loss falls as w gets smaller (9, 5, 3), so walk toward smaller w. The loss at w = 2 (10) is the worst.", tested: "Loss is a landscape and learning walks downhill toward the lowest loss. Compare neighboring points to see which direction lowers it."
     },
     {
       d: 2,
@@ -986,7 +993,7 @@ window.LEVELS.push({
       choices: ["1.8", "2.6", "−0.6", "−1.6", "0.2"],
       a: 2,
       hint: "Prediction first, then error, then multiply by x (careful with the sign).",
-      why: "Prediction = 1 × (−2) = −2. Error = 6 − (−2) = 8. Change = 0.1 × 8 × (−2) = −1.6. New w = 1 − 1.6 = −0.6. New prediction −0.6 × −2 = 1.2, closer to 6. The naive 1.8 (forgot × x) gives −3.6, farther away."
+      why: "Prediction = 1 × (−2) = −2. Error = 6 − (−2) = 8. Change = 0.1 × 8 × (−2) = −1.6. New w = 1 − 1.6 = −0.6. New prediction −0.6 × −2 = 1.2, closer to 6. The naive 1.8 (forgot × x) gives −3.6, farther away.", tested: "The push on a weight is error x input, so the sign of the input matters. A negative x flips which way w moves."
     },
     {
       d: 2,
@@ -995,7 +1002,7 @@ window.LEVELS.push({
       choices: ["0.92", "1.892", "2", "1.2", "3.24"],
       a: 1,
       hint: "Three updates, one per example. Carry w forward each time.",
-      why: "(1,2): pred 0, err 2, w = 0 + 0.1×2×1 = 0.2. (2,4): pred 0.4, err 3.6, w = 0.2 + 0.1×3.6×2 = 0.92. (3,6): pred 2.76, err 3.24, w = 0.92 + 0.1×3.24×3 = 1.892. Close to the true 2, but one pass isn't quite there."
+      why: "(1,2): pred 0, err 2, w = 0 + 0.1×2×1 = 0.2. (2,4): pred 0.4, err 3.6, w = 0.2 + 0.1×3.6×2 = 0.92. (3,6): pred 2.76, err 3.24, w = 0.92 + 0.1×3.24×3 = 1.892. Close to the true 2, but one pass isn't quite there.", tested: "Training repeats guess, measure error, nudge. Each example updates w a little using the current w, so later steps build on earlier ones."
     },
     {
       d: 2,
@@ -1004,7 +1011,7 @@ window.LEVELS.push({
       choices: ["1", "4", "−5", "8", "7"],
       a: 4,
       hint: "Do the first two updates by hand. A pattern appears.",
-      why: "Update 1: slope 2(1−4) = −6, w = 1 − (−6) = 7. Update 2: slope 2(7−4) = 6, w = 7 − 6 = 1. It bounces 7, 1, 7, 1, 7. After 5 updates: 7. Rate 1.0 jumps clean over the bottom (w = 4) every time. (−5 comes from adding the slope instead of subtracting.)"
+      why: "Update 1: slope 2(1−4) = −6, w = 1 − (−6) = 7. Update 2: slope 2(7−4) = 6, w = 7 − 6 = 1. It bounces 7, 1, 7, 1, 7. After 5 updates: 7. Rate 1.0 jumps clean over the bottom (w = 4) every time. (−5 comes from adding the slope instead of subtracting.)", tested: "The learning rate is the step size: too big and you overshoot the bottom and bounce back and forth instead of settling."
     },
     {
       d: 3,
@@ -1013,7 +1020,7 @@ window.LEVELS.push({
       choices: ["(a) 1.6 and (b) 0.3", "(a) 0.825 and (b) 1.3", "(a) 1.3 and (b) 0.825", "(a) 1.3 and (b) 1.175", "(a) 1.6 and (b) 1.3"],
       a: 2,
       hint: "Find all four pushes first. Then average the right ones. Average, not total.",
-      why: "Pushes: (2,5): (5−2)×2 = 6. (1,1): 0×1 = 0. (−1,2): (2+1)×(−1) = −3. (−2,3): (3+2)×(−2) = −10. (a) average 6/2 = 3, w = 1 + 0.3 = 1.3. (b) average −7/4 = −1.75, w = 1 − 0.175 = 0.825. Using totals instead of averages gives the trap 1.6 and 0.3."
+      why: "Pushes: (2,5): (5−2)×2 = 6. (1,1): 0×1 = 0. (−1,2): (2+1)×(−1) = −3. (−2,3): (3+2)×(−2) = −10. (a) average 6/2 = 3, w = 1 + 0.3 = 1.3. (b) average −7/4 = −1.75, w = 1 − 0.175 = 0.825. Using totals instead of averages gives the trap 1.6 and 0.3.", tested: "A batch averages its examples' pushes before one step, so batch size changes how many updates happen and what each one does."
     },
     {
       d: 3,
@@ -1022,7 +1029,7 @@ window.LEVELS.push({
       choices: ["33", "15", "24", "36", "11"],
       a: 0,
       hint: "Each call changes weights[0] BEFORE using it. Track weights[0] across the three calls.",
-      why: "Call 1: weights[0] = 2, result 2×3 + 2×1 = 8. Call 2: weights[0] = 3, result 9 + 2 = 11. Call 3: weights[0] = 4, result 12 + 2 = 14. Sum = 8 + 11 + 14 = 33. With frozen weights each call would give 5 and the sum would be 15."
+      why: "Call 1: weights[0] = 2, result 2×3 + 2×1 = 8. Call 2: weights[0] = 3, result 9 + 2 = 11. Call 3: weights[0] = 4, result 12 + 2 = 14. Sum = 8 + 11 + 14 = 33. With frozen weights each call would give 5 and the sum would be 15.", tested: "Predicting should only read the weights. Code that edits weights while answering gives different answers to the same question."
     },
     {
       d: 3,
@@ -1031,11 +1038,12 @@ window.LEVELS.push({
       choices: ["12 updates, smallest batch 5", "6 updates, smallest batch 2", "9 updates, smallest batch 5", "10 updates, smallest batch 1", "9 updates, smallest batch 2"],
       a: 4,
       hint: "How are 12 examples cut into slices of 5? Count the slices in one epoch, then multiply by epochs.",
-      why: "Slices start at 0, 5, 10: sizes 5, 5, 2. So 3 batches per epoch, 3 × 3 = 9 updates. The smallest batch has 2 examples (the leftover 10 and 11)."
+      why: "Slices start at 0, 5, 10: sizes 5, 5, 2. So 3 batches per epoch, 3 × 3 = 9 updates. The smallest batch has 2 examples (the leftover 10 and 11).", tested: "An epoch is one pass through all the data, a batch is one step's worth. Updates = batches per epoch x epochs, leftovers included."
     }
   ],
-  expert: {"q": "The data lie exactly on y = 3x, and the model is <code>w × x</code>, starting at w = 0. The code uses full-batch gradient steps with three different learning rates. What does it print?", "code": "data = [(1, 3), (2, 6)]\n\ndef train(lr, steps):\n    w = 0\n    for _ in range(steps):\n        push = sum((y - w * x) * x for x, y in data) / len(data)\n        w += lr * push\n    return w\n\nprint(round(train(0.4, 1) + train(0.8, 5) + train(0.2, 2), 4))", "choices": ["9.0", "10.0", "12.0", "11.25", "7.5"], "a": 3, "hint": "Show that each step turns the error (3 − w) into a fixed multiple of itself, then handle each learning rate.", "why": "The average push is ((3−w)·1 + (6−2w)·2) ÷ 2 = 2.5·(3 − w), so one step multiplies the error (3 − w) by (1 − 2.5·lr). For lr = 0.4 the factor is 0: w = 3 in one step. For lr = 0.8 the factor is −1, so w flips 6, 0, 6, 0, 6 and ends at 6 after 5 steps. For lr = 0.2 the factor is 0.5: after 2 steps w = 3 − 3·0.25 = 2.25. Sum = 3 + 6 + 2.25 = 11.25."},
-  cheat: "Learning: guess, measure loss, nudge weights downhill. Rate too big overshoots. Batch step uses the average push."
+  expert: {"q": "The data lie exactly on y = 3x, and the model is <code>w × x</code>, starting at w = 0. The code uses full-batch gradient steps with three different learning rates. What does it print?", "code": "data = [(1, 3), (2, 6)]\n\ndef train(lr, steps):\n    w = 0\n    for _ in range(steps):\n        push = sum((y - w * x) * x for x, y in data) / len(data)\n        w += lr * push\n    return w\n\nprint(round(train(0.4, 1) + train(0.8, 5) + train(0.2, 2), 4))", "choices": ["9.0", "10.0", "12.0", "11.25", "7.5"], "a": 3, "hint": "Show that each step turns the error (3 − w) into a fixed multiple of itself, then handle each learning rate.", "why": "The average push is ((3−w)·1 + (6−2w)·2) ÷ 2 = 2.5·(3 − w), so one step multiplies the error (3 − w) by (1 − 2.5·lr). For lr = 0.4 the factor is 0: w = 3 in one step. For lr = 0.8 the factor is −1, so w flips 6, 0, 6, 0, 6 and ends at 6 after 5 steps. For lr = 0.2 the factor is 0.5: after 2 steps w = 3 − 3·0.25 = 2.25. Sum = 3 + 6 + 2.25 = 11.25.", tested: "Each step multiplies the error by a fixed factor that depends on the rate. Factor 0 lands at once, -1 bounces forever, between 0 and 1 settles smoothly."},
+  cheat: "Learning: guess, measure loss, nudge weights downhill. Rate too big overshoots. Batch step uses the average push.",
+  explain: [{"q":"How does a model learn by walking downhill, and what goes wrong if the steps are too big?","a":"Guess, measure loss, nudge opposite the slope · learning rate is step size · too big overshoots and bounces"},{"q":"Why must predicting only read the weights while training changes them?","a":"Training edits weights to reduce loss · prediction should be repeatable · editing makes the same question change answers"}]
 });
 
 /* ===================== LEVEL 7: OVERFITTING ===================== */
@@ -1116,7 +1124,7 @@ window.LEVELS.push({
       ],
       a: 2,
       hint: "Which numbers measure performance on data the model did NOT study?",
-      why: "Choose using validation (unseen) error: 9, 3, 12. Lowest is 3, at degree 3. Degree 9 has training error 0 but validation 12: it memorized noise (overfit). Degree 1 is underfit."
+      why: "Choose using validation (unseen) error: 9, 3, 12. Lowest is 3, at degree 3. Degree 9 has training error 0 but validation 12: it memorized noise (overfit). Degree 1 is underfit.", tested: "Choose models by validation error on unseen data, not training error. Zero training error with high validation error means memorizing noise (overfitting)."
     },
     {
       d: 1,
@@ -1125,7 +1133,7 @@ window.LEVELS.push({
       choices: ["20", "40", "60", "120", "80"],
       a: 1,
       hint: "Which pile is for choosing settings? Take that percent of 200.",
-      why: "Validation is 20% of 200 = 40 photos. The training set is 120 and the test set is 40 (opened once at the very end)."
+      why: "Validation is 20% of 200 = 40 photos. The training set is 120 and the test set is 40 (opened once at the very end).", tested: "Split data into train to learn, validation to choose, and test saved for the final honest score. Percentages turn into counts of examples."
     },
     {
       d: 2,
@@ -1134,7 +1142,7 @@ window.LEVELS.push({
       choices: ["12", "48", "9", "24", "36"],
       a: 4,
       hint: "How many examples does one round train on? Multiply by the number of rounds.",
-      why: "Each round trains on 12 − 3 = 9 examples. 4 rounds × 9 = 36. Check another way: each example trains in 3 of the 4 rounds, 12 × 3 = 36."
+      why: "Each round trains on 12 − 3 = 9 examples. 4 rounds × 9 = 36. Check another way: each example trains in 3 of the 4 rounds, 12 × 3 = 36.", tested: "In k-fold cross-validation every example is tested exactly once and trains in the other k - 1 rounds. Each round trains on all folds but one."
     },
     {
       d: 2,
@@ -1149,7 +1157,7 @@ window.LEVELS.push({
       ],
       a: 0,
       hint: "First find which index wins on validation (print(best)). Then read that same index in the test list.",
-      why: "The max of val is 78 at index 3, so best = 3. Test[3] = 73. That is the honest number. 78 − 73 = 5 points of optimism. Choosing a setting by its test score would be peeking at the final exam."
+      why: "The max of val is 78 at index 3, so best = 3. Test[3] = 73. That is the honest number. 78 − 73 = 5 points of optimism. Choosing a setting by its test score would be peeking at the final exam.", tested: "Picking the best of many tries by validation inflates its score with luck. Report the untouched test score, not the winning validation one."
     },
     {
       d: 2,
@@ -1158,7 +1166,7 @@ window.LEVELS.push({
       choices: ["0", "1", "2", "3", "5"],
       a: 3,
       hint: "On the morning of day 3, has day 3 itself happened yet?",
-      why: "Days 1 and 2 are known. Day 3 (the one being predicted) plus days 4 and 5 are in the future: 3 days. The feature leaks the answer (day 3 is inside the average), so the perfect score is fake."
+      why: "Days 1 and 2 are known. Day 3 (the one being predicted) plus days 4 and 5 are in the future: 3 days. The feature leaks the answer (day 3 is inside the average), so the perfect score is fake.", tested: "Leakage means a feature secretly contains the answer or the future. Features may only use what is known at prediction time."
     },
     {
       d: 3,
@@ -1173,7 +1181,7 @@ window.LEVELS.push({
       ],
       a: 1,
       hint: "Compute training error and test error for each model separately. Nearest training x for 3.6 is 4.",
-      why: "Line train errors: 0,0,1,1,0 = 2. Memorizer train error 0. Test, line: 0.2 each = 0.8. Memorizer: 1.4→x1→2 (err 1), 2.6→x3→5 (err 0), 3.6→x4→9 (err 2), 4.4→x4→9 (err 0) = 3. Memorizer wins training, loses on new data."
+      why: "Line train errors: 0,0,1,1,0 = 2. Memorizer train error 0. Test, line: 0.2 each = 0.8. Memorizer: 1.4→x1→2 (err 1), 2.6→x3→5 (err 0), 3.6→x4→9 (err 2), 4.4→x4→9 (err 0) = 3. Memorizer wins training, loses on new data.", tested: "A memorizer scores perfectly on training data but can fail on new points. Only held-out data shows which model generalizes."
     },
     {
       d: 3,
@@ -1182,7 +1190,7 @@ window.LEVELS.push({
       choices: ["1", "3", "2", "4", "10"],
       a: 2,
       hint: "25% of 20 is how many photos? Which groups of cats add to exactly that?",
-      why: "25% × 20 = 5 photos. Subsets of {6, 5, 4, 3, 2} summing to 5: {5} (Ben alone) and {3, 2} (Dee and Eli). Nothing else works (4+... needs 1, 6 is too big). So 2 ways."
+      why: "25% × 20 = 5 photos. Subsets of {6, 5, 4, 3, 2} summing to 5: {5} (Ben alone) and {3, 2} (Dee and Eli). Nothing else works (4+... needs 1, 6 is too big). So 2 ways.", tested: "To test on new subjects, hold out whole subjects. Counting ways to pick whole groups shows why photos of one animal should not land on both sides."
     },
     {
       d: 3,
@@ -1191,11 +1199,12 @@ window.LEVELS.push({
       choices: ["1/5", "3/19", "4/5", "1", "16/19"],
       a: 4,
       hint: "The twin is one of the other 19 rows. How many of those 19 spots are in the same test fold?",
-      why: "After placing our row in the test fold, 3 test spots remain among the other 19 rows. The twin is in the test fold with probability 3/19, so in training with probability 16/19 (about 84%). Random row-splitting leaks a lot. Split by picture instead."
+      why: "After placing our row in the test fold, 3 test spots remain among the other 19 rows. The twin is in the test fold with probability 3/19, so in training with probability 16/19 (about 84%). Random row-splitting leaks a lot. Split by picture instead.", tested: "Duplicates across folds are leakage: a copy in training lets the model memorize its twin in the test fold. Keep copies together in one fold."
     }
   ],
-  expert: {"q": "A dataset has 10 rows: 5 labeled A and 5 labeled B. A silly &quot;model&quot; ignores all features and predicts the <b>majority label of its training rows</b> (on a tie it predicts A). Use 5-fold cross-validation with these folds (each fold is the test set once, the other four folds train): {A, A}, {A, B}, {B, B}, {A, B}, {A, B}. What is the cross-validated accuracy?", "code": "", "choices": ["0%", "30%", "50%", "70%", "100%"], "a": 1, "hint": "For each fold, count A and B in the four training folds, decide the prediction, then score the two held-out rows.", "why": "Hold out {A, A}: training has 3 A and 5 B, predicts B, gets 0 of 2. Hold out {B, B}: training has 5 A and 3 B, predicts A, gets 0 of 2. Each {A, B} fold: training has 4 A and 4 B, a tie, predicts A, gets 1 of 2 (three such folds = 3). Total 3 of 10 = 30%, worse than the 50% a coin gives: holding out data can punish a model with no skill."},
-  cheat: "Judge models on unseen data. Pick on validation, report on untouched test. Hold out whole objects; never leak the future."
+  expert: {"q": "A dataset has 10 rows: 5 labeled A and 5 labeled B. A silly &quot;model&quot; ignores all features and predicts the <b>majority label of its training rows</b> (on a tie it predicts A). Use 5-fold cross-validation with these folds (each fold is the test set once, the other four folds train): {A, A}, {A, B}, {B, B}, {A, B}, {A, B}. What is the cross-validated accuracy?", "code": "", "choices": ["0%", "30%", "50%", "70%", "100%"], "a": 1, "hint": "For each fold, count A and B in the four training folds, decide the prediction, then score the two held-out rows.", "why": "Hold out {A, A}: training has 3 A and 5 B, predicts B, gets 0 of 2. Hold out {B, B}: training has 5 A and 3 B, predicts A, gets 0 of 2. Each {A, B} fold: training has 4 A and 4 B, a tie, predicts A, gets 1 of 2 (three such folds = 3). Total 3 of 10 = 30%, worse than the 50% a coin gives: holding out data can punish a model with no skill.", tested: "Cross-validation is just held-out accuracy, and it can punish a model with no skill: removing a fold shifts the majority label against it, giving below-chance scores."},
+  cheat: "Judge models on unseen data. Pick on validation, report on untouched test. Hold out whole objects; never leak the future.",
+  explain: [{"q":"Why is a perfect training score a warning sign rather than good news?","a":"May have memorized noise · new data is what counts · check validation and test scores"},{"q":"Why do we keep a test set untouched until the very end?","a":"Choosing from many tries inflates the score · test gives an honest estimate · peeking turns it into practice"}]
 });
 
 /* ===================== LEVEL 8: JUDGING ===================== */
@@ -1276,7 +1285,7 @@ window.LEVELS.push({
       ],
       a: 0,
       hint: "Compute the sum of misses, then the sum of squared misses, for each robot.",
-      why: "Absolute: A = 2+2+2 = 6, B = 0+0+6 = 6 (tie). Squared: A = 4+4+4 = 12, B = 0+0+36 = 36. The one big miss makes B far worse under squared error."
+      why: "Absolute: A = 2+2+2 = 6, B = 0+0+6 = 6 (tie). Squared: A = 4+4+4 = 12, B = 0+0+36 = 36. The one big miss makes B far worse under squared error.", tested: "Absolute error counts misses plainly; squared error punishes one big miss much harder. The same total can look very different under squared."
     },
     {
       d: 1,
@@ -1285,7 +1294,7 @@ window.LEVELS.push({
       choices: ["1", "2", "4", "3", "0"],
       a: 3,
       hint: "Count scores that are at least 0.35.",
-      why: "0.9, 0.7 and 0.4 are all ≥ 0.35. 0.2 is not. That's 3 flagged. (At threshold 0.5 it would be only 2.) The scores themselves never change."
+      why: "0.9, 0.7 and 0.4 are all ≥ 0.35. 0.2 is not. That's 3 flagged. (At threshold 0.5 it would be only 2.) The scores themselves never change.", tested: "A model outputs scores, and the threshold you pick turns them into decisions. Moving it changes who gets flagged, never the scores."
     },
     {
       d: 2,
@@ -1300,7 +1309,7 @@ window.LEVELS.push({
       ],
       a: 1,
       hint: "Precision asks about the ones you FLAGGED (TP + FP). Recall asks about the REAL ones (TP + FN).",
-      why: "Precision = TP/(TP+FP) = 8/10 = 0.8. Recall = TP/(TP+FN) = 8/12 ≈ 0.67. (0.94 is the accuracy: 94/100.)"
+      why: "Precision = TP/(TP+FP) = 8/10 = 0.8. Recall = TP/(TP+FN) = 8/12 ≈ 0.67. (0.94 is the accuracy: 94/100.)", tested: "Precision = TP / (TP + FP): of those flagged, how many were right. Recall = TP / (TP + FN): of the real ones, how many were caught."
     },
     {
       d: 2,
@@ -1309,7 +1318,7 @@ window.LEVELS.push({
       choices: ["0.6 0.75", "0.75 0.75", "0.67 0.4", "0.5 0.6", "0.75 0.6"],
       a: 4,
       hint: "Build preds first: which scores are ≥ 0.35? Then compare with labels. The printed order is precision, then recall.",
-      why: "preds = 1,1,1,1,0,0. Labels 1,1,0,1,1,1. TP = 3 (items 1,2,4), FP = 1 (item 3), FN = 2 (items 5,6). Precision 3/4 = 0.75. Recall 3/5 = 0.6. Prints 0.75 0.6."
+      why: "preds = 1,1,1,1,0,0. Labels 1,1,0,1,1,1. TP = 3 (items 1,2,4), FP = 1 (item 3), FN = 2 (items 5,6). Precision 3/4 = 0.75. Recall 3/5 = 0.6. Prints 0.75 0.6.", tested: "Build the counts by comparing predictions with labels item by item: TP, FP, FN. Precision and recall then come straight from those counts."
     },
     {
       d: 2,
@@ -1324,7 +1333,7 @@ window.LEVELS.push({
       ],
       a: 2,
       hint: "Compute accuracy and recall for BOTH detectors.",
-      why: "A: TN = 990, accuracy 990/1000 = 99%, recall 0/10 = 0. B: TP 8, FP 40, FN 2, TN 950, accuracy 958/1000 = 95.8%, recall 8/10 = 0.8. Accuracy hides that A is useless."
+      why: "A: TN = 990, accuracy 990/1000 = 99%, recall 0/10 = 0. B: TP 8, FP 40, FN 2, TN 950, accuracy 958/1000 = 95.8%, recall 8/10 = 0.8. Accuracy hides that A is useless.", tested: "For rare events accuracy lies: a detector that never flags can score 99% yet catch nothing. Check recall too."
     },
     {
       d: 3,
@@ -1333,7 +1342,7 @@ window.LEVELS.push({
       choices: ["t = 0.3, cost $60", "t = 0.3, cost $350", "t = 0.7, cost $425", "t = 0.5, cost $250", "t = 0.5, cost $23"],
       a: 3,
       hint: "Total cost = 5 × FP + 50 × FN for each threshold. Compare all three.",
-      why: "t = 0.3: 5×60 + 50×1 = 350. t = 0.5: 5×20 + 50×3 = 100 + 150 = 250. t = 0.7: 5×5 + 50×8 = 25 + 400 = 425. Cheapest: t = 0.5 at $250. Fewest mistakes (23 at t = 0.5) is not the same as cheapest, since misses are pricey."
+      why: "t = 0.3: 5×60 + 50×1 = 350. t = 0.5: 5×20 + 50×3 = 100 + 150 = 250. t = 0.7: 5×5 + 50×8 = 25 + 400 = 425. Cheapest: t = 0.5 at $250. Fewest mistakes (23 at t = 0.5) is not the same as cheapest, since misses are pricey.", tested: "Mistakes have different prices, so pick the threshold with the lowest total cost, not the fewest mistakes."
     },
     {
       d: 3,
@@ -1342,7 +1351,7 @@ window.LEVELS.push({
       choices: ["18/67 (about 27%)", "90%", "18/49 (about 37%)", "18/20", "49/67"],
       a: 0,
       hint: "Count people: how many sick, how many healthy, how many of each test positive?",
-      why: "Sick: 2% of 1,000 = 20; positives among them 90% × 20 = 18. Healthy: 980; false alarms 5% × 980 = 49. All positives: 18 + 49 = 67. Truly sick: 18/67 ≈ 27%. The 90% is recall, not the answer."
+      why: "Sick: 2% of 1,000 = 20; positives among them 90% × 20 = 18. Healthy: 980; false alarms 5% × 980 = 49. All positives: 18 + 49 = 67. Truly sick: 18/67 ≈ 27%. The 90% is recall, not the answer.", tested: "Count a crowd of 1,000: for a rare condition most positives can be false alarms. A positive test does not mean a 90% chance of being sick."
     },
     {
       d: 3,
@@ -1357,11 +1366,12 @@ window.LEVELS.push({
       ],
       a: 2,
       hint: "Compute the percentage for each group, then for each robot overall.",
-      why: "Easy: R 9/10 = 90%, S 80/90 ≈ 88.9%. Hard: R 40/90 ≈ 44.4%, S 4/10 = 40%. R wins both groups. Overall: R 49/100 = 49%, S 84/100 = 84%. S looks better only because most of its test was easy. Always check each group."
+      why: "Easy: R 9/10 = 90%, S 80/90 ≈ 88.9%. Hard: R 40/90 ≈ 44.4%, S 4/10 = 40%. R wins both groups. Overall: R 49/100 = 49%, S 84/100 = 84%. S looks better only because most of its test was easy. Always check each group.", tested: "Overall scores can hide groups: mixing easy and hard cases can make the worse model look better. Always check each group separately."
     }
   ],
-  expert: {"q": "A crowd of 1,000 parts has 5% faulty (50 faulty, 950 good). Detector P (low threshold) flags 90% of faulty parts and also 10% of good parts. Detector Q (high threshold) flags 60% of faulty parts and 1% of good parts. A missed faulty part costs <b>c</b> dollars (a whole number) and a false alarm costs $1. What is the <b>smallest</b> value of c for which P has a lower total cost than Q?", "code": "", "choices": ["6", "2", "4", "5", "8"], "a": 0, "hint": "Count heads: work out misses and false alarms for each detector in the crowd of 1,000 before you price them.", "why": "P: misses 10% of 50 = 5, false alarms 10% of 950 = 95, cost 5c + 95. Q: misses 40% of 50 = 20, false alarms 1% of 950 = 9.5, cost 20c + 9.5. P is cheaper when 5c + 95 &lt; 20c + 9.5, i.e. 85.5 &lt; 15c, so c &gt; 5.7. The smallest whole number is 6. (Comparing only the rates, ignoring the 950 good parts, gives a far smaller c.)"},
-  cheat: "Rare events fool accuracy. Use precision and recall, price the mistakes, count a crowd of 1,000, check each group."
+  expert: {"q": "A crowd of 1,000 parts has 5% faulty (50 faulty, 950 good). Detector P (low threshold) flags 90% of faulty parts and also 10% of good parts. Detector Q (high threshold) flags 60% of faulty parts and 1% of good parts. A missed faulty part costs <b>c</b> dollars (a whole number) and a false alarm costs $1. What is the <b>smallest</b> value of c for which P has a lower total cost than Q?", "code": "", "choices": ["6", "2", "4", "5", "8"], "a": 0, "hint": "Count heads: work out misses and false alarms for each detector in the crowd of 1,000 before you price them.", "why": "P: misses 10% of 50 = 5, false alarms 10% of 950 = 95, cost 5c + 95. Q: misses 40% of 50 = 20, false alarms 1% of 950 = 9.5, cost 20c + 9.5. P is cheaper when 5c + 95 &lt; 20c + 9.5, i.e. 85.5 &lt; 15c, so c &gt; 5.7. The smallest whole number is 6. (Comparing only the rates, ignoring the 950 good parts, gives a far smaller c.)", tested: "Total cost = misses x price + false alarms x $1, counted in the crowd. The better detector depends on how costly a miss is compared with a false alarm."},
+  cheat: "Rare events fool accuracy. Use precision and recall, price the mistakes, count a crowd of 1,000, check each group.",
+  explain: [{"q":"Why can a detector with 99% accuracy still be useless?","a":"Rare events dominate the count · never flagging scores high · check recall and precision"},{"q":"Why does the right threshold depend on what each kind of mistake costs?","a":"Lower threshold flags more, fewer misses, more false alarms · price the two mistakes · pick the lowest total cost"}]
 });
 
 </script>
@@ -1440,7 +1450,8 @@ window.LEVELS.push({
       choices: ["Cat", "Bird", "Fish", "Dog", "Cannot tell"],
       a: 1,
       hint: "Walk from the top. Which question do you skip because of the first answer?",
-      why: "No fur → go to the right branch. The meow question is never asked there. Has wings? Yes → bird."
+      why: "No fur → go to the right branch. The meow question is never asked there. Has wings? Yes → bird.",
+      tested: "A decision tree is a path: each answer picks one branch, and questions on the other branches never get asked."
     },
     {
       d: 1,
@@ -1449,7 +1460,8 @@ window.LEVELS.push({
       choices: ["Red, 3 to 0", "Red, 2 to 1", "Blue, 3 to 0", "Blue, 2 to 1", "A tie"],
       a: 3,
       hint: "Write the distance from 5 to each dot, then circle the 3 smallest.",
-      why: "Distances: 6→1, 7→2, 3→2, 2→3, 1→4. Three smallest: 6 (blue), 7 (blue), 3 (red). Blue 2, red 1 → blue wins 2 to 1."
+      why: "Distances: 6→1, 7→2, 3→2, 2→3, 1→4. Three smallest: 6 (blue), 7 (blue), 3 (red). Blue 2, red 1 → blue wins 2 to 1.",
+      tested: "kNN votes among the k closest dots, so rank dots by distance first and only then count colors."
     },
     {
       d: 2,
@@ -1458,7 +1470,8 @@ window.LEVELS.push({
       choices: ["2", "3", "1", "0", "5"],
       a: 0,
       hint: "Rain is checked first, so rainy days never reach the temperature question. Also check whether 25 counts.",
-      why: "(30,T) rain → movie. (30,F) → pool. (25,F): 25 ≥ 25 → pool. (24,F) → park. (10,T) → movie. Two pools."
+      why: "(30,T) rain → movie. (30,F) → pool. (25,F): 25 ≥ 25 → pool. (24,F) → park. (10,T) → movie. Two pools.",
+      tested: "A tree is just if/else rules; a boundary like 'at least 25' includes the number 25 itself."
     },
     {
       d: 2,
@@ -1467,7 +1480,8 @@ window.LEVELS.push({
       choices: ["Blue, Blue, Blue", "Red, Red, Blue", "Blue, Red, Red", "Red, Blue, Red", "Blue, Red, Blue"],
       a: 4,
       hint: "Sort the dots by distance from 0 once: 1, 2, 3, 4, 5, 6 away. Then read off the first 1, 3, 5.",
-      why: "By distance: 1 blue, 2 red, 3 red, 4 blue, 5 blue. k=1: blue. k=3 (b,r,r): red. k=5 (b,r,r,b,b): blue 3 to red 2 → blue. Blue, Red, Blue."
+      why: "By distance: 1 blue, 2 red, 3 red, 4 blue, 5 blue. k=1: blue. k=3 (b,r,r): red. k=5 (b,r,r,b,b): blue 3 to red 2 → blue. Blue, Red, Blue.",
+      tested: "The answer can flip as k changes, because widening the circle pulls in new voters. Always recount for each k."
     },
     {
       d: 2,
@@ -1476,7 +1490,8 @@ window.LEVELS.push({
       choices: ["3 of 5", "4 of 5", "5 of 5", "2 of 5", "1 of 5"],
       a: 2,
       hint: "Do the vote picture by picture. A voter's mistakes only matter when a second voter shares them.",
-      why: "Pic 1: C,D,C → C ✓. Pic 2: D,D,C → D ✓. Pic 3: D,C,C → C ✓. Pic 4: D,D,C → D ✓. Pic 5: D,C,C → C ✓. All 5, though the voters alone scored 3, 4, 3. Different mistakes cancel."
+      why: "Pic 1: C,D,C → C ✓. Pic 2: D,D,C → D ✓. Pic 3: D,C,C → C ✓. Pic 4: D,D,C → D ✓. Pic 5: D,C,C → C ✓. All 5, though the voters alone scored 3, 4, 3. Different mistakes cancel.",
+      tested: "An ensemble beats its members when their mistakes land on different items, so errors cancel in the vote."
     },
     {
       d: 3,
@@ -1485,7 +1500,8 @@ window.LEVELS.push({
       choices: ["0", "1", "2", "3", "4"],
       a: 1,
       hint: "Count total wrong votes. A picture with only 1 wrong vote is safe. How many wrong votes can 10 safe pictures hold?",
-      why: "Total wrong votes: 3 × 4 = 12. If the team were never wrong, each picture has at most 1 wrong vote, so at most 10 total. 12 > 10, so at least one picture has 2+ wrong votes. And 1 is achievable: all 3 voters miss picture 1 (3 wrong votes), then each misses 3 different pictures from 2–10 (9 more, one per picture). 3 + 9 = 12. Minimum is 1."
+      why: "Total wrong votes: 3 × 4 = 12. If the team were never wrong, each picture has at most 1 wrong vote, so at most 10 total. 12 > 10, so at least one picture has 2+ wrong votes. And 1 is achievable: all 3 voters miss picture 1 (3 wrong votes), then each misses 3 different pictures from 2–10 (9 more, one per picture). 3 + 9 = 12. Minimum is 1.",
+      tested: "Pigeonhole counting: if total mistakes exceed what one-per-item allows, some item must be wrong at least twice, which is when the majority fails."
     },
     {
       d: 3,
@@ -1494,7 +1510,8 @@ window.LEVELS.push({
       choices: ["0", "1", "2", "3", "6"],
       a: 3,
       hint: "Use the order by distance: blue, red, red, blue, blue, red. Count the colors in the first k.",
-      why: "First 2: B,R → 1-1 tie. First 4: B,R,R,B → 2-2 tie. All 6: B,R,R,B,B,R → 3-3 tie. All three are ties. Even k can tie with two classes; odd k never can."
+      why: "First 2: B,R → 1-1 tie. First 4: B,R,R,B → 2-2 tie. All 6: B,R,R,B,B,R → 3-3 tie. All three are ties. Even k can tie with two classes; odd k never can.",
+      tested: "With two classes, an even k can tie, so there is no majority. An odd k always has a winner."
     },
     {
       d: 3,
@@ -1503,11 +1520,13 @@ window.LEVELS.push({
       choices: ["2 and 3", "1 and 3", "1, 2 and 3", "3 only", "2 only"],
       a: 0,
       hint: "True counts as 1. For each mail, count how many of the three trees say True.",
-      why: "Mail 1 (5,2): T,F,F(7>8 no) → 1 vote. Mail 2 (1,9): F,T,T(10>8) → 2. Mail 3 (4,6): T,T,T → 3. Mail 4 (2,3): F,F,F → 0. Prints 2 and 3. Tree 1 alone would also have flagged mail 1; the vote overruled it."
+      why: "Mail 1 (5,2): T,F,F(7>8 no) → 1 vote. Mail 2 (1,9): F,T,T(10>8) → 2. Mail 3 (4,6): T,T,T → 3. Mail 4 (2,3): F,F,F → 0. Prints 2 and 3. Tree 1 alone would also have flagged mail 1; the vote overruled it.",
+      tested: "A forest is many small voters; one tree's opinion can be overruled by the other two, so only the majority counts."
     }
   ],
-  "expert": {"q": "<b>Expert.</b> Training dots on a number line: <b>red</b> at 1, 2, 9 and <b>blue</b> at 4, 5. A tiny forest has three voters: (1) 1-nearest-neighbor, (2) 3-nearest-neighbors, (3) a stump that says blue when x &gt; 6 and red otherwise. The forest labels by majority of the 3 votes. For the six new dots at x = 2.6, 3.6, 6.5, 7.5, 8.5 and 10, how many does the forest label <b>blue</b>?", "code": "", "choices": ["4", "2", "5", "6", "3"], "a": 2, "hint": "Label each new dot with all three voters, then take the majority. The dots at 7.5 and beyond are the tricky ones.", "why": "2.6: all three say red. 3.6: 1-NN blue (4), 3-NN blue (4, 5, 2), so blue. 6.5: 1-NN blue (5), 3-NN blue (5, 4, 9), stump blue, so blue. 7.5, 8.5 and 10: 1-NN says red (9 is closest), but 3-NN says blue (for 7.5 the closest are 9, 5, 4) and the stump says blue, so blue wins 2 to 1. Total 5 of 6. (2 is 1-NN alone, 4 is the stump alone.)"},
-  cheat: "Trees walk yes/no questions; kNN votes among k closest; crowds win only when mistakes differ."
+  "expert": {"q": "<b>Expert.</b> Training dots on a number line: <b>red</b> at 1, 2, 9 and <b>blue</b> at 4, 5. A tiny forest has three voters: (1) 1-nearest-neighbor, (2) 3-nearest-neighbors, (3) a stump that says blue when x &gt; 6 and red otherwise. The forest labels by majority of the 3 votes. For the six new dots at x = 2.6, 3.6, 6.5, 7.5, 8.5 and 10, how many does the forest label <b>blue</b>?", "code": "", "choices": ["4", "2", "5", "6", "3"], "a": 2, "hint": "Label each new dot with all three voters, then take the majority. The dots at 7.5 and beyond are the tricky ones.", "why": "2.6: all three say red. 3.6: 1-NN blue (4), 3-NN blue (4, 5, 2), so blue. 6.5: 1-NN blue (5), 3-NN blue (5, 4, 9), stump blue, so blue. 7.5, 8.5 and 10: 1-NN says red (9 is closest), but 3-NN says blue (for 7.5 the closest are 9, 5, 4) and the stump says blue, so blue wins 2 to 1. Total 5 of 6. (2 is 1-NN alone, 4 is the stump alone.)", "tested": "Different voters can fail in different spots, and the vote repairs some of them. Test every point, with each voter's own rule, before counting."},
+  cheat: "Trees walk yes/no questions; kNN votes among k closest; crowds win only when mistakes differ.",
+  explain: [{ q: "Why does a decision tree only ask some of its questions for any one animal, and what is the danger of a tree with a question for every single kid?", a: "Follows one path, branches skip other questions · extra-deep tree memorizes (overfitting) · great on seen data, flops on new data" }, { q: "Why can a crowd of models beat each single model, and when does a crowd not help?", a: "Votes cancel mistakes · only works if mistakes are different · if everyone fails on the same items the vote fails too" }]
 });
 
 window.LEVELS.push({
@@ -1582,7 +1601,8 @@ window.LEVELS.push({
       choices: ["8", "7", "10", "12", "9"],
       a: 4,
       hint: "Replace x by 4, multiply first, then add.",
-      why: "2 × 4 = 8, then + 1 = 9."
+      why: "2 × 4 = 8, then + 1 = 9.",
+      tested: "A line y = m·x + b is a prediction machine: plug x in, multiply by the slope, add the intercept."
     },
     {
       d: 1,
@@ -1591,7 +1611,8 @@ window.LEVELS.push({
       choices: ["Score 2: probability above 0.5 (lean YES)", "Score 0: probability exactly 0.5", "Score −2: probability below 0.5", "Score 2: probability exactly 2", "Score 4: probability below 0.5"],
       a: 0,
       hint: "Multiply matching pairs, add them, then add the bias.",
-      why: "2·3 + (−1)·1 + (−3) = 6 − 1 − 3 = 2. A positive score gives a sigmoid above 0.5, so lean YES. A probability can never be 2."
+      why: "2·3 + (−1)·1 + (−3) = 6 − 1 − 3 = 2. A positive score gives a sigmoid above 0.5, so lean YES. A probability can never be 2.",
+      tested: "A model's score is weights times features plus bias, and its sign tells which way it leans. A probability still never exceeds 1."
     },
     {
       d: 2,
@@ -1600,7 +1621,8 @@ window.LEVELS.push({
       choices: ["A, total 1", "B, total 2", "C, total 0.25", "All tie", "Cannot tell"],
       a: 2,
       hint: "For each line compute predicted values at x = 1, 2, 3, then (actual − predicted)².",
-      why: "A predicts 2,3,4: errors² 0,0,1 → 1. B predicts 2,4,6: 0,1,1 → 2. C predicts 2,3.5,5: 0, 0.25, 0 → 0.25. C is smallest."
+      why: "A predicts 2,3,4: errors² 0,0,1 → 1. B predicts 2,4,6: 0,1,1 → 2. C predicts 2,3.5,5: 0, 0.25, 0 → 0.25. C is smallest.",
+      tested: "Best-fit means smallest total squared error, so compare candidate lines by squaring each miss and adding them up."
     },
     {
       d: 2,
@@ -1609,7 +1631,8 @@ window.LEVELS.push({
       choices: ["False", "An error: the number is too big", "a[0] is 100 times bigger", "True", "0.5"],
       a: 3,
       hint: "Look at how the second list is made from the first.",
-      why: "The second list is the first plus 100 on every score. Adding the same constant multiplies every e^score by the same factor, which cancels in the shares. The probabilities match, so True."
+      why: "The second list is the first plus 100 on every score. Adding the same constant multiplies every e^score by the same factor, which cancels in the shares. The probabilities match, so True.",
+      tested: "Softmax only cares about differences between scores, so adding the same number to every score changes nothing."
     },
     {
       d: 2,
@@ -1618,7 +1641,8 @@ window.LEVELS.push({
       choices: ["2", "3", "4", "1", "0"],
       a: 1,
       hint: "The sigmoid gives 0.5 exactly when the score is exactly 0.",
-      why: "Scores: (2,3) → 0, (4,2) → 1, (1,4) → 0, (5,0) → 0. Score 0 means e⁰ = 1 and 1/(1+1) = 0.5. Three points sit on the boundary line."
+      why: "Scores: (2,3) → 0, (4,2) → 1, (1,4) → 0, (5,0) → 0. Score 0 means e⁰ = 1 and 1/(1+1) = 0.5. Three points sit on the boundary line.",
+      tested: "Sigmoid of 0 is exactly 0.5, so the 50-50 boundary is where the score equals zero."
     },
     {
       d: 3,
@@ -1627,7 +1651,8 @@ window.LEVELS.push({
       choices: ["0.50", "0.67", "0.78", "0.89", "0.33"],
       a: 2,
       hint: "Divide everything by e² first. Only the gaps matter: a gap of 2 for the first class, 0 between the others.",
-      why: "p = e⁴ / (e⁴ + e² + e²). Divide top and bottom by e²: e² / (e² + 2) ≈ 7.3 / 9.3 ≈ 0.78. (0.50 comes from wrongly using 4/(4+2+2).)"
+      why: "p = e⁴ / (e⁴ + e² + e²). Divide top and bottom by e²: e² / (e² + 2) ≈ 7.3 / 9.3 ≈ 0.78. (0.50 comes from wrongly using 4/(4+2+2).)",
+      tested: "Softmax shares: raise e to each score, then divide by the total. Shifting all scores lets you simplify the arithmetic."
     },
     {
       d: 3,
@@ -1636,7 +1661,8 @@ window.LEVELS.push({
       choices: ["Delete the cat at 0", "Move the dog at 12 out to 20", "Add a new cat at −5", "Move the dog at 7 in to 6", "Move the dog at 8 to 7.5"],
       a: 3,
       hint: "Only the two points closest to the street (the support vectors) can move the fence. Find them first.",
-      why: "The street edges are the cat at 3 and dog at 7. Deleting 0, moving 12, adding −5, or moving 8 to 7.5 leaves 3 and 7 as the closest pair. Moving 7 to 6 makes the closest pair (3,6) and the fence goes to 4.5."
+      why: "The street edges are the cat at 3 and dog at 7. Deleting 0, moving 12, adding −5, or moving 8 to 7.5 leaves 3 and 7 as the closest pair. Moving 7 to 6 makes the closest pair (3,6) and the fence goes to 4.5.",
+      tested: "An SVM fence depends only on the closest points from each side. Moving points far from the street changes nothing."
     },
     {
       d: 3,
@@ -1645,11 +1671,13 @@ window.LEVELS.push({
       choices: ["Same boundary line; at (4, 3) B is more confident of YES than A", "B's boundary is twice as far from the origin", "Different boundary lines; B is steeper", "Same boundary and the same probability at (4, 3)", "Parallel boundary lines, B's shifted"],
       a: 0,
       hint: "B's score is a simple multiple of A's. Where is each score zero? What are the scores at (4, 3)?",
-      why: "B = 2 × A. Zero exactly when A is zero, so the boundary is identical. At (4,3): A = 12 − 6 − 4 = 2 → sigmoid ≈ 0.88. B = 4 → sigmoid ≈ 0.98. B is more confident."
+      why: "B = 2 × A. Zero exactly when A is zero, so the boundary is identical. At (4,3): A = 12 − 6 − 4 = 2 → sigmoid ≈ 0.88. B = 4 → sigmoid ≈ 0.98. B is more confident.",
+      tested: "Multiplying a score by a positive number keeps the same boundary but makes the model more confident, since the zero line stays put."
     }
   ],
-  "expert": {"q": "<b>Expert.</b> A 3-class softmax model reads x = (2, 1). Class scores are <code>w·x + b</code>: class A has w = (1, 2); class B has w = (3, −2); class C has w = (1, 1). All three classes have the same bias b = 5. About what probability does it give class A?", "code": "", "choices": ["About 0.50", "About 0.33", "About 0.30", "About 0.99", "About 0.42"], "a": 4, "hint": "Compute the three dot products, then remember what adding the same number to every score does to softmax shares.", "why": "Dot products: A = 2 + 4 = 4, B = 6 − 2 = 4, C = 2 + 1 = 3. Adding 5 to all three changes nothing in softmax, so use 4, 4, 3. Shares are e⁴ : e⁴ : e³ = 1 : 1 : 0.37 (since e⁻¹ ≈ 0.37). A = 1 ÷ 2.37 ≈ 0.42. (0.50 forgets class C; 0.33 ignores the scores.)"},
-  cheat: "Score = w·x + b; sigmoid squashes it; probability 0.5 exactly when score 0; softmax shifts cancel."
+  "expert": {"q": "<b>Expert.</b> A 3-class softmax model reads x = (2, 1). Class scores are <code>w·x + b</code>: class A has w = (1, 2); class B has w = (3, −2); class C has w = (1, 1). All three classes have the same bias b = 5. About what probability does it give class A?", "code": "", "choices": ["About 0.50", "About 0.33", "About 0.30", "About 0.99", "About 0.42"], "a": 4, "hint": "Compute the three dot products, then remember what adding the same number to every score does to softmax shares.", "why": "Dot products: A = 2 + 4 = 4, B = 6 − 2 = 4, C = 2 + 1 = 3. Adding 5 to all three changes nothing in softmax, so use 4, 4, 3. Shares are e⁴ : e⁴ : e³ = 1 : 1 : 0.37 (since e⁻¹ ≈ 0.37). A = 1 ÷ 2.37 ≈ 0.42. (0.50 forgets class C; 0.33 ignores the scores.)", "tested": "Compute each class score as a dot product, then softmax. A shared shift is free, and a class with a lower score gets a smaller share."},
+  cheat: "Score = w·x + b; sigmoid squashes it; probability 0.5 exactly when score 0; softmax shifts cancel.",
+  explain: [{ q: "Why does a logistic model need a sigmoid after computing its score? What does the score being exactly zero mean?", a: "Score can be any size, probability must stay 0 to 1 · sigmoid squashes it · zero score means 50-50, the boundary" }, { q: "Why does adding the same number to all softmax scores change nothing?", a: "Every e^score is multiplied by the same factor · it cancels when you divide by the total · only the gaps between scores matter" }]
 });
 
 window.LEVELS.push({
@@ -1724,7 +1752,8 @@ window.LEVELS.push({
       choices: ["(3, 2)", "(2, 4)", "(2, 3)", "(6, 9)", "(4, 3)"],
       a: 2,
       hint: "Average the x's, then separately average the y's.",
-      why: "x: (0+4+2)/3 = 2. y: (0+2+7)/3 = 3. Center (2, 3). (6, 9) is the totals, forgetting to divide."
+      why: "x: (0+4+2)/3 = 2. y: (0+2+7)/3 = 3. Center (2, 3). (6, 9) is the totals, forgetting to divide.",
+      tested: "A centroid is the average of the points, found one coordinate at a time: add up the x's and divide, then do the same for y."
     },
     {
       d: 1,
@@ -1733,7 +1762,8 @@ window.LEVELS.push({
       choices: ["A", "B", "C", "A and C tie for closest", "None, it starts its own"],
       a: 1,
       hint: "Compare squared distances (dx² + dy²). No square roots needed.",
-      why: "A: 4²+4² = 32. B: 1²+1² = 2. C: 4²+4² = 32. B is by far the closest."
+      why: "A: 4²+4² = 32. B: 1²+1² = 2. C: 4²+4² = 32. B is by far the closest.",
+      tested: "Assigning a point means measuring its distance to each center and picking the smallest. Squared distance works because the ordering stays the same."
     },
     {
       d: 2,
@@ -1742,7 +1772,8 @@ window.LEVELS.push({
       choices: ["[2, 3]", "[2, 8]", "[1.5, 7.0]", "[1, 8.0]", "[1.5, 8.0]"],
       a: 4,
       hint: "First decide which group each point joins, then take each group's average.",
-      why: "1 joins 2, 2 joins 2, 3 joins 3, 10 joins 3, 11 joins 3. Groups [1,2] and [3,10,11]. Averages: 3/2 = 1.5 and 24/3 = 8.0."
+      why: "1 joins 2, 2 joins 2, 3 joins 3, 10 joins 3, 11 joins 3. Groups [1,2] and [3,10,11]. Averages: 3/2 = 1.5 and 24/3 = 8.0.",
+      tested: "One k-means round is assign to nearest, then move each center to its group's average. Do it in that order."
     },
     {
       d: 2,
@@ -1751,7 +1782,8 @@ window.LEVELS.push({
       choices: ["k = 1, fewer centers is simpler", "k = 3, it has the lowest error of the sensible ones", "k = 6, every point gets its own center so error is 0", "k = 2, a huge drop to 4 and then only 1.5 more", "k = 4, always pick the middle"],
       a: 3,
       hint: "Look at how much error each extra center removes.",
-      why: "k=1→2 removes 121.5. k=2→3 removes only 1.5. The bend is at k=2. k=6 gives zero error by memorizing, which is not clustering."
+      why: "k=1→2 removes 121.5. k=2→3 removes only 1.5. The bend is at k=2. k=6 gives zero error by memorizing, which is not clustering.",
+      tested: "The elbow method looks for where extra clusters stop paying off. Zero error at k = number of points is memorizing, not clustering."
     },
     {
       d: 2,
@@ -1760,7 +1792,8 @@ window.LEVELS.push({
       choices: ["Before: Y. After: X.", "Before: X. After: Y.", "Y both times", "X both times", "Before: tie. After: X."],
       a: 0,
       hint: "Compute the squared distance from Q to each center in both versions.",
-      why: "Before: to X: 2² + 4² = 20; to Y: 4² + 0² = 16, so Y. After: to X: 20² + 4² = 416; to Y: 40² = 1600, so X. Units flipped the answer."
+      why: "Before: to X: 2² + 4² = 20; to Y: 4² + 0² = 16, so Y. After: to X: 20² + 4² = 416; to Y: 40² = 1600, so X. Units flipped the answer.",
+      tested: "Distance depends on units, so changing a feature's scale can change which cluster a point joins. Put features on a comparable scale first."
     },
     {
       d: 3,
@@ -1769,7 +1802,8 @@ window.LEVELS.push({
       choices: ["Both finish with the same clusters", "A is better: centers 1 and 8.5", "B is better: centers 2 and 12", "B is better: centers 0 and 12", "A is better: centers 2 and 12"],
       a: 2,
       hint: "Play both out. Then compute the error of each final grouping.",
-      why: "A ends {0,1,2}, {5,12}: centers 1 and 8.5, error 2 + 24.5 = 26.5. B ends {0,1,2,5}, {12}: centers 2 and 12, error 14 + 0 = 14. B is better. Starting centers matter."
+      why: "A ends {0,1,2}, {5,12}: centers 1 and 8.5, error 2 + 24.5 = 26.5. B ends {0,1,2,5}, {12}: centers 2 and 12, error 14 + 0 = 14. B is better. Starting centers matter.",
+      tested: "k-means only finds a local best, so different starting centers can end with different answers. Compare total error and try several starts."
     },
     {
       d: 3,
@@ -1778,7 +1812,8 @@ window.LEVELS.push({
       choices: ["(0,0) and (4,4)", "(1,3) and (3,1) only", "(0,0), (2,2) and (4,4)", "(2,2), (1,3) and (3,1)", "No points merge"],
       a: 3,
       hint: "Compute x + y for all five points and look for repeats.",
-      why: "Sums: 0, 4, 8, 4, 4. Three points share 4: (2,2), (1,3), (3,1). They differ only across the diagonal, the lost direction."
+      why: "Sums: 0, 4, 8, 4, 4. Three points share 4: (2,2), (1,3), (3,1). They differ only across the diagonal, the lost direction.",
+      tested: "PCA keeps the direction of greatest spread and drops the rest, so points that differ only in the dropped direction look identical."
     },
     {
       d: 3,
@@ -1787,11 +1822,13 @@ window.LEVELS.push({
       choices: ["[1.0, 8.0]", "[1.0, 5.0]", "[1.75, 5.5]", "[2.0, 5.0]", "[1.5, 5.5]"],
       a: 1,
       hint: "Round 1: 4 is closer to 1 than to 8. Round 2 uses the new centers, and 4 may change sides.",
-      why: "Round 1: groups {0,1,2,4}, {5,6} → centers 1.75, 5.5. Round 2: 4 is now closer to 5.5 (1.5 vs 2.25) → {0,1,2}, {4,5,6} → 1.0 and 5.0. Round 3 changes nothing. Prints [1.0, 5.0]."
+      why: "Round 1: groups {0,1,2,4}, {5,6} → centers 1.75, 5.5. Round 2: 4 is now closer to 5.5 (1.5 vs 2.25) → {0,1,2}, {4,5,6} → 1.0 and 5.0. Round 3 changes nothing. Prints [1.0, 5.0].",
+      tested: "k-means repeats until nothing changes, and a point can switch groups after centers move. Keep looping until the centers stop."
     }
   ],
-  "expert": {"q": "<b>Expert.</b> k-means with two centers A = (2, 1) and B = (8, 4) on the points (8,2), (8,1), (0,2), (0,0), (1,4). Before clustering, the <b>y column is tripled</b> (every point and both centers, so distances use 3·Δy). Do one Assign step and one Move step. Where does center A land, written back in the <b>original</b> units?", "code": "", "choices": ["(1/3, 2)", "(8/3, 1)", "(8/3, 3)", "(9/2, 3)", "(2, 1)"], "a": 1, "hint": "Assign using tripled-y distances, but average the original coordinates when you move.", "why": "Squared distance = Δx² + (3Δy)². (8,2): A 36+9 = 45, B 0+36 = 36, so B. (8,1): A 36+0, B 0+81, so A. (0,2): A 4+9, B 64+36, so A. (0,0): A 4+9, B 64+144, so A. (1,4): A 1+81 = 82, B 49+0, so B. A owns (8,1), (0,2), (0,0): average = (8/3, 1). With the untripled y, (8,1) would go to B and A would be (1/3, 2). (9/2, 3) is where B lands."},
-  cheat: "k-means: assign to nearest center, move centers to averages; scale, start and k matter; PCA keeps spread, loses rest."
+  "expert": {"q": "<b>Expert.</b> k-means with two centers A = (2, 1) and B = (8, 4) on the points (8,2), (8,1), (0,2), (0,0), (1,4). Before clustering, the <b>y column is tripled</b> (every point and both centers, so distances use 3·Δy). Do one Assign step and one Move step. Where does center A land, written back in the <b>original</b> units?", "code": "", "choices": ["(1/3, 2)", "(8/3, 1)", "(8/3, 3)", "(9/2, 3)", "(2, 1)"], "a": 1, "hint": "Assign using tripled-y distances, but average the original coordinates when you move.", "why": "Squared distance = Δx² + (3Δy)². (8,2): A 36+9 = 45, B 0+36 = 36, so B. (8,1): A 36+0, B 0+81, so A. (0,2): A 4+9, B 64+36, so A. (0,0): A 4+9, B 64+144, so A. (1,4): A 1+81 = 82, B 49+0, so B. A owns (8,1), (0,2), (0,0): average = (8/3, 1). With the untripled y, (8,1) would go to B and A would be (1/3, 2). (9/2, 3) is where B lands.", "tested": "Stretching one feature makes it count more in distance. Rescale first, then re-run assign and move, since the center recomputes from new groups."},
+  cheat: "k-means: assign to nearest center, move centers to averages; scale, start and k matter; PCA keeps spread, loses rest.",
+  explain: [{ q: "Why does k-means run in a loop instead of one pass, and how do you know when to stop?", a: "Moving centers changes who is nearest · repeat assign and move · stop when no point changes group" }, { q: "Why can two runs of k-means on the same data give different answers, and what else changes the result?", a: "Different starting centers reach different local answers · choice of k · feature scale changes distances" }]
 });
 
 window.LEVELS.push({
@@ -1866,7 +1903,8 @@ window.LEVELS.push({
       choices: ["6×6", "8×8", "5×5", "3×3", "9×9"],
       a: 0,
       hint: "How many positions can a 3-wide window take along 8 pixels?",
-      why: "n − k + 1 = 8 − 3 + 1 = 6 in each direction. So 6×6."
+      why: "n − k + 1 = 8 − 3 + 1 = 6 in each direction. So 6×6.",
+      tested: "Without padding, a k×k kernel sliding over an n×n image fits in n − k + 1 positions per direction, so the output shrinks."
     },
     {
       d: 1,
@@ -1875,7 +1913,8 @@ window.LEVELS.push({
       choices: ["110", "90", "70", "−70", "20"],
       a: 2,
       hint: "Multiply matching pairs: first by first, second by second, third by third. Then add.",
-      why: "(−1)(20) + (0)(20) + (1)(90) = −20 + 0 + 90 = 70."
+      why: "(−1)(20) + (0)(20) + (1)(90) = −20 + 0 + 90 = 70.",
+      tested: "Convolution at one spot is multiply each pixel by its weight and add. A negative weight subtracts a neighbor."
     },
     {
       d: 2,
@@ -1884,7 +1923,8 @@ window.LEVELS.push({
       choices: ["[5, 5, 5]", "[0, 5, 0]", "[5, 0, -5]", "[3, 8, 3]", "[5, 5, -5]"],
       a: 4,
       hint: "There are 3 windows. Do them one at a time: [3,3,8], [3,8,8], [8,8,3].",
-      why: "[3,3,8]: −3 + 8 = 5. [3,8,8]: −3 + 8 = 5. [8,8,3]: −8 + 3 = −5. Output [5, 5, -5]: two dark-to-light steps, one light-to-dark."
+      why: "[3,3,8]: −3 + 8 = 5. [3,8,8]: −3 + 8 = 5. [8,8,3]: −8 + 3 = −5. Output [5, 5, -5]: two dark-to-light steps, one light-to-dark.",
+      tested: "Sliding the kernel means repeating the same multiply-and-add at every position. A [-1, 0, 1] kernel reports change from left to right."
     },
     {
       d: 2,
@@ -1893,7 +1933,8 @@ window.LEVELS.push({
       choices: ["0", "40", "60", "20", "80"],
       a: 1,
       hint: "The change equals 20 times the sum of the weights.",
-      why: "Each pixel gains 20, so the output gains 20 × (1 + 3 − 2) = 20 × 2 = 40. Only a kernel whose weights add to 0 would print 0."
+      why: "Each pixel gains 20, so the output gains 20 × (1 + 3 − 2) = 20 × 2 = 40. Only a kernel whose weights add to 0 would print 0.",
+      tested: "A kernel whose weights sum to zero cancels uniform brightness. Otherwise brightening every pixel shifts the output by brightness times the weight sum."
     },
     {
       d: 2,
@@ -1902,7 +1943,8 @@ window.LEVELS.push({
       choices: ["0", "15", "12", "6", "45"],
       a: 3,
       hint: "Row by row: each row contributes (−first + third).",
-      why: "Row 1: −1 + 3 = 2. Row 2: −4 + 6 = 2. Row 3: −7 + 9 = 2. Total 6. (45 would be adding all pixels, which ignores the weights.)"
+      why: "Row 1: −1 + 3 = 2. Row 2: −4 + 6 = 2. Row 3: −7 + 9 = 2. Total 6. (45 would be adding all pixels, which ignores the weights.)",
+      tested: "Each output is weight times pixel summed over the whole patch, so you must use every pixel, not just add the pixels up."
     },
     {
       d: 3,
@@ -1911,7 +1953,8 @@ window.LEVELS.push({
       choices: ["Max pooling tells all three blocks apart", "Sum pooling tells all three blocks apart", "Max can tell P from Q, sum cannot; neither can tell P from T", "Sum can tell P from Q, max cannot", "Both max and sum can tell P from T"],
       a: 2,
       hint: "Write (max, sum) for each block, then compare pairs.",
-      why: "P: (9, 9). Q: (3, 9). T: (9, 9). Max separates P from Q (9 vs 3). Sum gives 9 to all three. P and T match in both summaries."
+      why: "P: (9, 9). Q: (3, 9). T: (9, 9). Max separates P from Q (9 vs 3). Sum gives 9 to all three. P and T match in both summaries.",
+      tested: "Max and sum pooling keep different information. Max remembers the strongest spot, sum only the total, so different blocks can look the same."
     },
     {
       d: 3,
@@ -1920,7 +1963,8 @@ window.LEVELS.push({
       choices: ["4", "3", "5", "2", "6"],
       a: 0,
       hint: "Count hops from A to F, and from D to F. F needs the slower one.",
-      why: "A → B → E → F is 3 hops. D → C → B → E → F is 4 hops. Information moves one hop per round, so F has both secrets after 4 rounds."
+      why: "A → B → E → F is 3 hops. D → C → B → E → F is 4 hops. Information moves one hop per round, so F has both secrets after 4 rounds.",
+      tested: "In a graph, information travels one hop per round, so the number of rounds needed equals the longest shortest-path distance."
     },
     {
       d: 3,
@@ -1929,11 +1973,13 @@ window.LEVELS.push({
       choices: ["36", "64", "25", "9", "16"],
       a: 3,
       hint: "Apply n − k + 1 twice, then halve.",
-      why: "10 → 8 → 6. Pooling 2×2 blocks halves it: 6 // 2 = 3. Final 3 × 3 = 9."
+      why: "10 → 8 → 6. Pooling 2×2 blocks halves it: 6 // 2 = 3. Final 3 × 3 = 9.",
+      tested: "Each convolution shrinks the map by k − 1, and pooling divides it by block size. Track the size after every layer."
     }
   ],
-  "expert": {"q": "<b>Expert.</b> An 8-pixel row is [6, 6, 10, 30, 30, 14, 14, 6]. First every pixel p becomes 2p + 7 (more contrast plus a brightness boost). Then slide the kernel [−1, 0, 1] with no padding, then max-pool the output in non-overlapping blocks of 2, then add up the pooled numbers. What is the total?", "code": "", "choices": ["36", "16", "120", "72", "24"], "a": 3, "hint": "The +7 cancels because the kernel weights sum to 0, but the doubling does not. Count the output length first: 8 − 3 + 1.", "why": "The zero-sum kernel cancels the +7, so only the doubling matters. On the original row the outputs are 4, 24, 20, −16, −16, −8 (6 numbers); doubled: 8, 48, 40, −32, −32, −16. Max of each pair: 48, 40, −16. Sum = 72. (36 forgets the doubling; 16 adds every output without pooling.)"},
-  cheat: "Convolution = slide, multiply, add; zero-sum kernels find edges; pooling shrinks; graph info moves one hop per round."
+  "expert": {"q": "<b>Expert.</b> An 8-pixel row is [6, 6, 10, 30, 30, 14, 14, 6]. First every pixel p becomes 2p + 7 (more contrast plus a brightness boost). Then slide the kernel [−1, 0, 1] with no padding, then max-pool the output in non-overlapping blocks of 2, then add up the pooled numbers. What is the total?", "code": "", "choices": ["36", "16", "120", "72", "24"], "a": 3, "hint": "The +7 cancels because the kernel weights sum to 0, but the doubling does not. Count the output length first: 8 − 3 + 1.", "why": "The zero-sum kernel cancels the +7, so only the doubling matters. On the original row the outputs are 4, 24, 20, −16, −16, −8 (6 numbers); doubled: 8, 48, 40, −32, −32, −16. Max of each pair: 48, 40, −16. Sum = 72. (36 forgets the doubling; 16 adds every output without pooling.)", "tested": "A zero-sum kernel ignores added brightness but responds fully to contrast scaling. Apply the transform, convolve, then pool by taking the biggest of each pair."},
+  cheat: "Convolution = slide, multiply, add; zero-sum kernels find edges; pooling shrinks; graph info moves one hop per round.",
+  explain: [{ q: "Why does a convolution kernel find a pattern wherever it sits in the picture?", a: "Same small filter slides across every position · multiply and add at each spot · high output where the pattern matches" }, { q: "Why does a kernel whose weights add to zero find edges but ignore overall brightness?", a: "Equal brightness cancels out · only differences between neighbors remain · a flat area gives 0, a change gives a big number" }]
 });
 
 </script>
@@ -2035,7 +2081,8 @@ window.LEVELS.push({
    ],
    "a": 1,
    "hint": "Count the words, then count the commas and the exclamation mark separately.",
-   "why": "Words: I, love, cats, and, cats, love, naps = 7. Punctuation: the comma and the ! = 2. Total 7 + 2 = 9."
+   "why": "Words: I, love, cats, and, cats, love, naps = 7. Punctuation: the comma and the ! = 2. Total 7 + 2 = 9.",
+   "tested": "Chatbots read tokens, pieces of text, not letters, so counting pieces depends on how the tokenizer splits things up."
   },
   {
    "d": 1,
@@ -2050,7 +2097,8 @@ window.LEVELS.push({
    ],
    "a": 0,
    "hint": "Walk down one branch of the tree.",
-   "why": "Multiply along the branch: 0.5 × 0.6 = 0.30. Adding (0.5 + 0.6 = 1.1) is impossible, since a chance can't exceed 1."
+   "why": "Multiply along the branch: 0.5 × 0.6 = 0.30. Adding (0.5 + 0.6 = 1.1) is impossible, since a chance can't exceed 1.",
+   "tested": "The probability of a whole sentence is found by multiplying the chances along its branch, never adding them."
   },
   {
    "d": 2,
@@ -2065,7 +2113,8 @@ window.LEVELS.push({
    ],
    "a": 3,
    "hint": "Greedy takes the top word at each step. Then check every other branch too.",
-   "why": "Greedy: Dogs (0.5) then bark (0.4) = 0.20. Best: Cats then nap = 0.4 × 0.9 = 0.36. Difference 0.36 − 0.20 = 0.16. Greedy missed it."
+   "why": "Greedy: Dogs (0.5) then bark (0.4) = 0.20. Best: Cats then nap = 0.4 × 0.9 = 0.36. Difference 0.36 − 0.20 = 0.16. Greedy missed it.",
+   "tested": "Greedy decoding grabs the best next token at each step, which doesn't always give the best whole sentence. Compare full branch products."
   },
   {
    "d": 2,
@@ -2080,7 +2129,8 @@ window.LEVELS.push({
    ],
    "a": 2,
    "hint": "Probability of both = multiply, then scale to 500.",
-   "why": "P(yes, yes) = 0.6 × 0.6 = 0.36. Expected runs = 0.36 × 500 = 180. (300 is only one yes, 90 is 0.6 × 0.3 × 500.)"
+   "why": "P(yes, yes) = 0.6 × 0.6 = 0.36. Expected runs = 0.36 × 500 = 180. (300 is only one yes, 90 is 0.6 × 0.3 × 500.)",
+   "tested": "Independent random draws multiply: the chance of two in a row is the product, and expected counts are probability times number of trials."
   },
   {
    "d": 2,
@@ -2095,7 +2145,8 @@ window.LEVELS.push({
    ],
    "a": 0,
    "hint": "Compute all five dot products and look for the biggest.",
-   "why": "cat·dog = 6+1 = 7; kitten = 2+2 = 4; fish = 4−1 = 3; car = −2+3 = 1; pizza = 0−2 = −2. The max is dog = 7."
+   "why": "cat·dog = 6+1 = 7; kitten = 2+2 = 4; fish = 4−1 = 3; car = −2+3 = 1; pizza = 0−2 = −2. The max is dog = 7.",
+   "tested": "The dot product measures similarity between word vectors. Bigger positive means more alike, negative means opposite directions."
   },
   {
    "d": 3,
@@ -2110,7 +2161,8 @@ window.LEVELS.push({
    ],
    "a": 1,
    "hint": "After masking, do the weights still add to 1? Fix that before multiplying.",
-   "why": "Kept weights 0.2 and 0.3 add to 0.5, so rescale: 0.4 and 0.6. Output = 6×0.4 + 2×0.6 = 3.6. Without rescaling you'd get 1.8, and a plain average of 6 and 2 is 4.0."
+   "why": "Kept weights 0.2 and 0.3 add to 0.5, so rescale: 0.4 and 0.6. Output = 6×0.4 + 2×0.6 = 3.6. Without rescaling you'd get 1.8, and a plain average of 6 and 2 is 4.0.",
+   "tested": "Attention is a weighted average. If you mask a word, you must rescale the remaining weights so they add to 1 again."
   },
   {
    "d": 3,
@@ -2125,7 +2177,8 @@ window.LEVELS.push({
    ],
    "a": 3,
    "hint": "A route is word 1 → a → b → word 4 where each step goes to the same or a later word. Count the (a, b) pairs.",
-   "why": "Need 1 ≤ a ≤ b ≤ 4. a=1: b can be 1,2,3,4 (4). a=2: 3. a=3: 2. a=4: 1. Total 4+3+2+1 = 10. (Only 2 layers gives 4; no masking gives 4×4 = 16.)"
+   "why": "Need 1 ≤ a ≤ b ≤ 4. a=1: b can be 1,2,3,4 (4). a=2: 3. a=3: 2. a=4: 1. Total 4+3+2+1 = 10. (Only 2 layers gives 4; no masking gives 4×4 = 16.)",
+   "tested": "With causal masking each layer lets information flow only from earlier words, so counting reachable paths means counting ordered chains."
   },
   {
    "d": 3,
@@ -2140,11 +2193,13 @@ window.LEVELS.push({
    ],
    "a": 0,
    "hint": "Two different branches end in 'sleeps'. Multiply along each, then add across them.",
-   "why": "Dog branch: 0.6 × 0.3 = 0.18. Cat branch: 0.4 × 0.9 = 0.36. Total 0.54, so about 540 of 1000. (360 forgets the dog branch.)"
+   "why": "Dog branch: 0.6 × 0.3 = 0.18. Cat branch: 0.4 × 0.9 = 0.36. Total 0.54, so about 540 of 1000. (360 forgets the dog branch.)",
+   "tested": "For a branching model, add the probabilities of every branch ending in the event (each is a product). Missing a branch undercounts."
   }
  ],
-  "expert": {"q": "<b>Expert.</b> A chatbot is writing word <b>2</b> of a 4-word line, so with causal masking it may only look at words 1 and 2. The attention scores (query dot key, as in the embeddings card) for words 1, 2, 3, 4 are 2, 2, 0, 3, and their values are 10, 2, 7, 0. Weights come from softmax of the scores. What number does attention output?", "code": "", "choices": ["6", "About 6.1", "About 2.7", "4.75", "2"], "a": 0, "hint": "Words 3 and 4 are the future, so delete them before the softmax. Then compare the two remaining scores.", "why": "Mask words 3 and 4, so only scores 2 and 2 remain. Equal scores give equal weights 0.5 and 0.5 (the e² factors cancel). Output = 10×0.5 + 2×0.5 = 6. Skipping the mask gives about 2.7 (the big score 3 lets the value-0 word 4 dominate); masking only word 4 gives about 6.1; 4.75 is the plain average of all four values."},
- "cheat": "Tokens in, probabilities out: multiply down a branch, attention is a weighted average, block a word and rescale."
+  "expert": {"q": "<b>Expert.</b> A chatbot is writing word <b>2</b> of a 4-word line, so with causal masking it may only look at words 1 and 2. The attention scores (query dot key, as in the embeddings card) for words 1, 2, 3, 4 are 2, 2, 0, 3, and their values are 10, 2, 7, 0. Weights come from softmax of the scores. What number does attention output?", "code": "", "choices": ["6", "About 6.1", "About 2.7", "4.75", "2"], "a": 0, "hint": "Words 3 and 4 are the future, so delete them before the softmax. Then compare the two remaining scores.", "why": "Mask words 3 and 4, so only scores 2 and 2 remain. Equal scores give equal weights 0.5 and 0.5 (the e² factors cancel). Output = 10×0.5 + 2×0.5 = 6. Skipping the mask gives about 2.7 (the big score 3 lets the value-0 word 4 dominate); masking only word 4 gives about 6.1; 4.75 is the plain average of all four values.", "tested": "Masking removes future words before softmax, so only the allowed scores compete. Compute weights from those alone, then average the values."},
+ "cheat": "Tokens in, probabilities out: multiply down a branch, attention is a weighted average, block a word and rescale.",
+ "explain": [{ "q": "Why does a chatbot need a mask so it can't peek at later words while training?", "a": "Real use writes one word at a time, later words don't exist yet · peeking would be cheating · the mask forces real prediction" }, { "q": "Why can greedy decoding, always picking the most likely next word, give a worse sentence than another route?", "a": "Best first step may lead to weak next steps · whole sentence chance is the product · a slightly lower start can win overall" }]
 });
 window.LEVELS.push({
  "id": "generative",
@@ -2242,7 +2297,8 @@ window.LEVELS.push({
    ],
    "a": 2,
    "hint": "What was added to the clean pixel to get the noisy one?",
-   "why": "Noise = noisy − clean = 135 − 120 = 15. The program added it, so it knows. Free label!"
+   "why": "Noise = noisy − clean = 135 − 120 = 15. The program added it, so it knows. Free label!",
+   "tested": "Diffusion makes its own answer key: the program adds the noise, so it knows exactly what the network should guess."
   },
   {
    "d": 1,
@@ -2257,7 +2313,8 @@ window.LEVELS.push({
    ],
    "a": 0,
    "hint": "Divide the big size by the small size.",
-   "why": "100 ÷ 4 = 25 times smaller. (96 is how many numbers were thrown away, a different question.)"
+   "why": "100 ÷ 4 = 25 times smaller. (96 is how many numbers were thrown away, a different question.)",
+   "tested": "An autoencoder's code is a bottleneck. Compression ratio is input size divided by code size."
   },
   {
    "d": 2,
@@ -2272,7 +2329,8 @@ window.LEVELS.push({
    ],
    "a": 1,
    "hint": "The best single number is the average. Then square each gap and add.",
-   "why": "Average = (10+20+60)/3 = 30. Errors: (10−30)² + (20−30)² + (60−30)² = 400 + 100 + 900 = 1400. The middle value 20 gives 1700, worse."
+   "why": "Average = (10+20+60)/3 = 30. Errors: (10−30)² + (20−30)² + (60−30)² = 400 + 100 + 900 = 1400. The middle value 20 gives 1700, worse.",
+   "tested": "When one code stands for many inputs, the best single output under squared error is their average, which is why outputs go blurry."
   },
   {
    "d": 2,
@@ -2287,7 +2345,8 @@ window.LEVELS.push({
    ],
    "a": 3,
    "hint": "Square each miss, add them up, then divide by how many pixels.",
-   "why": "Misses: 2−3 = −1, −2−(−2) = 0, 3−5 = −2, −4−(−4) = 0. Squares: 1, 0, 4, 0 → sum 5. Divide by 4 = 1.25. (5 forgets the divide; 0.75 uses absolute value.)"
+   "why": "Misses: 2−3 = −1, −2−(−2) = 0, 3−5 = −2, −4−(−4) = 0. Squares: 1, 0, 4, 0 → sum 5. Divide by 4 = 1.25. (5 forgets the divide; 0.75 uses absolute value.)",
+   "tested": "The training loss is the mean of squared misses: how far the guess is from the true noise, squared, then averaged over pixels."
   },
   {
    "d": 2,
@@ -2302,7 +2361,8 @@ window.LEVELS.push({
    ],
    "a": 1,
    "hint": "Each step multiplies by 0.8. It's repeated, not subtracted.",
-   "why": "Multiply: 0.8 × 0.8 × 0.8 = 0.512, about 51%. (0.4 is wrongly subtracting 3 × 0.2.)"
+   "why": "Multiply: 0.8 × 0.8 × 0.8 = 0.512, about 51%. (0.4 is wrongly subtracting 3 × 0.2.)",
+   "tested": "Repeated steps multiply: keeping 80% three times leaves 0.8³, not a subtraction of three 20%s."
   },
   {
    "d": 3,
@@ -2317,7 +2377,8 @@ window.LEVELS.push({
    ],
    "a": 2,
    "hint": "Group the pairs, find each pair's average, square the gaps.",
-   "why": "Pairs and averages: (12,18) → 15, errors 9 + 9 = 18. (23,27) → 25: 4 + 4 = 8. (31,39) → 35: 16 + 16 = 32. Total 18 + 8 + 32 = 58."
+   "why": "Pairs and averages: (12,18) → 15, errors 9 + 9 = 18. (23,27) → 25: 4 + 4 = 8. (31,39) → 35: 16 + 16 = 32. Total 18 + 8 + 32 = 58.",
+   "tested": "A coarser code means each group gets one average, and the leftover spread inside each group is the cost. Total the group errors."
   },
   {
    "d": 3,
@@ -2332,7 +2393,8 @@ window.LEVELS.push({
    ],
    "a": 0,
    "hint": "Flagged total = flagged fakes + flagged real. Fraction = flagged fakes ÷ flagged total.",
-   "why": "Flagged = 30 fake + 10 real = 40. Fraction truly fake (the detective's precision) = 30 ÷ 40 = 0.75. Before it was 80 ÷ 90 ≈ 0.89, so the better forger quietly made the detective less reliable."
+   "why": "Flagged = 30 fake + 10 real = 40. Fraction truly fake (the detective's precision) = 30 ÷ 40 = 0.75. Before it was 80 ÷ 90 ≈ 0.89, so the better forger quietly made the detective less reliable.",
+   "tested": "A detector's flags can get worse in meaning when fakes get better: precision is real hits divided by everything flagged."
   },
   {
    "d": 3,
@@ -2347,11 +2409,13 @@ window.LEVELS.push({
    ],
    "a": 3,
    "hint": "Play it out: three rounds, each time recompute the noise guess.",
-   "why": "Round 1: noise guess 16−4 = 12, x = 16−6 = 10. Round 2: guess 6, x = 7. Round 3: guess 3, x = 5.5. It creeps toward 4 but never jumps there."
+   "why": "Round 1: noise guess 16−4 = 12, x = 16−6 = 10. Round 2: guess 6, x = 7. Round 3: guess 3, x = 5.5. It creeps toward 4 but never jumps there.",
+   "tested": "Generation runs the process backward in small steps. Each step removes only part of the guessed noise, so it creeps toward the answer."
   }
  ],
-  "expert": {"q": "<b>Expert.</b> At one pixel, six training pictures have the values 1, 2, 9, 10, 11 and 20. A bottleneck code of just <b>1 bit</b> lets the encoder split the pictures into two groups, and the decoder outputs <b>one number per group</b>, chosen to make the total squared error as small as possible. With the best split, what is the smallest possible total squared error?", "code": "", "choices": ["89.2", "98.7", "77.5", "238.8", "77"], "a": 2, "hint": "The best single output for a group is its average. Try different cuts of the sorted list and total the squared errors.", "why": "Each group is decoded to its average. {1,2} | {9,10,11,20}: first average 1.5, error 0.25 + 0.25 = 0.5; second average 12.5, error 12.25 + 6.25 + 2.25 + 56.25 = 77; total 77.5. The tempting split {1,2,9,10,11} | {20} gives 89.2, {1,2,9} | {10,11,20} gives about 98.7, and one code for everything gives about 238.8. Checking every cut, 77.5 is smallest. (77 forgets the first group.)"},
- "cheat": "Diffusion adds noise itself, so noise is a free answer key; generation removes noise step by step."
+  "expert": {"q": "<b>Expert.</b> At one pixel, six training pictures have the values 1, 2, 9, 10, 11 and 20. A bottleneck code of just <b>1 bit</b> lets the encoder split the pictures into two groups, and the decoder outputs <b>one number per group</b>, chosen to make the total squared error as small as possible. With the best split, what is the smallest possible total squared error?", "code": "", "choices": ["89.2", "98.7", "77.5", "238.8", "77"], "a": 2, "hint": "The best single output for a group is its average. Try different cuts of the sorted list and total the squared errors.", "why": "Each group is decoded to its average. {1,2} | {9,10,11,20}: first average 1.5, error 0.25 + 0.25 = 0.5; second average 12.5, error 12.25 + 6.25 + 2.25 + 56.25 = 77; total 77.5. The tempting split {1,2,9,10,11} | {20} gives 89.2, {1,2,9} | {10,11,20} gives about 98.7, and one code for everything gives about 238.8. Checking every cut, 77.5 is smallest. (77 forgets the first group.)", "tested": "With a tiny code, the best split puts nearby values together, since each group is decoded to its average. Check the cut points and compare total error."},
+ "cheat": "Diffusion adds noise itself, so noise is a free answer key; generation removes noise step by step.",
+ "explain": [{ "q": "Why is a diffusion model trained by adding noise to pictures first, and how does it then make a new picture?", "a": "Adding noise gives free answer key · network learns to guess the noise · generation starts from static and removes noise step by step" }, { "q": "Why do autoencoder pictures come out blurry when many inputs share one small code?", "a": "Decoder can only output one thing per code · best single guess is the average · averages of different pictures look smeared" }]
 });
 window.LEVELS.push({
  "id": "ethics",
@@ -2449,7 +2513,8 @@ window.LEVELS.push({
    ],
    "a": 3,
    "hint": "Check three boxes: explain first, opt-in, no punishment.",
-   "why": "Only plan 'explain first, opt-in, no punishment' has all three. Each other plan misses at least one: no explanation, a penalty for 'no', or default-in."
+   "why": "Only plan 'explain first, opt-in, no punishment' has all three. Each other plan misses at least one: no explanation, a penalty for 'no', or default-in.",
+   "tested": "Real consent has three parts at once: explain first, opt in, and no penalty for saying no. Missing any part breaks it."
   },
   {
    "d": 1,
@@ -2464,7 +2529,8 @@ window.LEVELS.push({
    ],
    "a": 0,
    "hint": "Which data connects directly to choosing books?",
-   "why": "Book suggestions need your book ratings. Address, contacts, location and photos aren't needed, so a privacy-friendly app doesn't collect them."
+   "why": "Book suggestions need your book ratings. Address, contacts, location and photos aren't needed, so a privacy-friendly app doesn't collect them.",
+   "tested": "Data minimization: collect only what the job needs, because data you never collect cannot leak or be misused."
   },
   {
    "d": 2,
@@ -2479,7 +2545,8 @@ window.LEVELS.push({
    ],
    "a": 1,
    "hint": "Overall = total correct ÷ total examples. B = B's correct ÷ B's total.",
-   "why": "Overall = (810 + 60) ÷ (900 + 100) = 870 ÷ 1000 = 0.87. Group B = 60 ÷ 100 = 0.6. Overall hides B's weaker result."
+   "why": "Overall = (810 + 60) ÷ (900 + 100) = 870 ÷ 1000 = 0.87. Group B = 60 ÷ 100 = 0.6. Overall hides B's weaker result.",
+   "tested": "One overall accuracy number can hide a weaker result on a small group, so always report accuracy per group."
   },
   {
    "d": 2,
@@ -2494,7 +2561,8 @@ window.LEVELS.push({
    ],
    "a": 2,
    "hint": "How many 4-second loops fit in 120 s? Then compare with 100.",
-   "why": "Loops = 120 ÷ 4 = 30. Points = 30 × 6 = 180. Finishing gives 100. Difference = 80. This is reward hacking."
+   "why": "Loops = 120 ÷ 4 = 30. Points = 30 × 6 = 180. Finishing gives 100. Difference = 80. This is reward hacking.",
+   "tested": "Reward hacking happens when an agent maximizes the points rather than the goal, and a loop bonus can outweigh the real task."
   },
   {
    "d": 2,
@@ -2509,7 +2577,8 @@ window.LEVELS.push({
    ],
    "a": 4,
    "hint": "Honest = 1000 − 50. Then take 4% of that, not of 1000.",
-   "why": "Honest students = 950. 4% of 950 = 0.04 × 950 = 38. (40 wrongly uses all 1000.)"
+   "why": "Honest students = 950. 4% of 950 = 0.04 × 950 = 38. (40 wrongly uses all 1000.)",
+   "tested": "When a trait is rare, even a small false-alarm rate hits many honest people, because honest people are the vast majority. Count the crowd."
   },
   {
    "d": 3,
@@ -2524,7 +2593,8 @@ window.LEVELS.push({
    ],
    "a": 0,
    "hint": "Compute correct counts for each case, divide by 1000.",
-   "why": "Before: 720 + 120 = 840 → 84%. After: 720 + 160 = 880 → 88%. Rise = 4 points. B jumped 20 points but B is only a fifth of the test set, so overall moved less."
+   "why": "Before: 720 + 120 = 840 → 84%. After: 720 + 160 = 880 → 88%. Rise = 4 points. B jumped 20 points but B is only a fifth of the test set, so overall moved less.",
+   "tested": "Overall accuracy is a weighted average, so a big gain for a small group moves it only a little. Weight each group by its size."
   },
   {
    "d": 3,
@@ -2539,7 +2609,8 @@ window.LEVELS.push({
    ],
    "a": 2,
    "hint": "Make a crowd of 1000. Count flagged cheaters and flagged honest students separately.",
-   "why": "Cheaters 20, caught 95% = 19. Honest 980, 5% flagged = 49. Flagged total 19 + 49 = 68. Innocent: 49/68 ≈ 72%! Most flags are false alarms because cheating is rare. (1/20 is the principal's mistake.) A human must review."
+   "why": "Cheaters 20, caught 95% = 19. Honest 980, 5% flagged = 49. Flagged total 19 + 49 = 68. Innocent: 49/68 ≈ 72%! Most flags are false alarms because cheating is rare. (1/20 is the principal's mistake.) A human must review.",
+   "tested": "Base rates matter: with rare cheating, most flagged students can be innocent even if the detector is 95% accurate. A flag is evidence, not proof."
   },
   {
    "d": 3,
@@ -2554,11 +2625,13 @@ window.LEVELS.push({
    ],
    "a": 2,
    "hint": "Try every mix of cleaning and hiding that fits in 12 s. Which gets the most points? Then ask: is that what we wanted?",
-   "why": "Clean 2 = 12 s, score 2. Clean 1 + hide 3 = 12 s, score 4. Hide 5 = 10 s, score 5: the only way to max out. That's reward hacking. We wanted a clean room, so the reward must check beneath the rug."
+   "why": "Clean 2 = 12 s, score 2. Clean 1 + hide 3 = 12 s, score 4. Hide 5 = 10 s, score 5: the only way to max out. That's reward hacking. We wanted a clean room, so the reward must check beneath the rug.",
+   "tested": "A reward that only measures what is visible rewards hiding. Compare each plan's score under the time limit to see which one games it."
   }
  ],
-  "expert": {"q": "<b>Expert.</b> A school wants an AI that predicts which students may need extra reading help. Which plan follows <b>all</b> the principles of this level (consent, collect only what you need, fairness per group, a flag is evidence, human in the loop)?", "code": "", "choices": ["Explain the use first, make joining opt-in, and never punish a no. But also collect home address, family income and phone location 'just in case it helps'.", "Collect only reading scores; explain the use first; joining is opt-in and saying no costs nothing; test accuracy separately for each group on students the model never trained on; a teacher reviews every flag before any help or label is assigned.", "Collect only reading scores and explain the use. Joining is a pre-ticked box that families may untick later. Per-group accuracy is checked on fresh students and teachers review every flag.", "Collect only reading scores, explain the use, keep joining opt-in. Students who say no lose access to the school's free tutoring games. Accuracy is checked per group and teachers review flags.", "Collect only reading scores; explain the use; opt-in; no punishment for a no. Ship it after it scores 95% overall on its own training students, and let it assign labels automatically with no review."], "a": 1, "hint": "Check each plan against all five principles: the right plan has no missing piece.", "why": "The choice that starts with 'Collect only reading scores; explain the use first' is the only one with every piece: minimal data, explained use, opt-in with no penalty, per-group testing on fresh data, and a human reviewing flags. The first choice collects far more data than the job needs. The third is not opt-in (pre-ticked). The fourth punishes people who say no, so consent is not real. The fifth trusts one overall number measured on training data and has no human in the loop."},
- "cheat": "Real consent explains first, opts in, never punishes; report per-group accuracy; flags need human review; reward what you truly want."
+  "expert": {"q": "<b>Expert.</b> A school wants an AI that predicts which students may need extra reading help. Which plan follows <b>all</b> the principles of this level (consent, collect only what you need, fairness per group, a flag is evidence, human in the loop)?", "code": "", "choices": ["Explain the use first, make joining opt-in, and never punish a no. But also collect home address, family income and phone location 'just in case it helps'.", "Collect only reading scores; explain the use first; joining is opt-in and saying no costs nothing; test accuracy separately for each group on students the model never trained on; a teacher reviews every flag before any help or label is assigned.", "Collect only reading scores and explain the use. Joining is a pre-ticked box that families may untick later. Per-group accuracy is checked on fresh students and teachers review every flag.", "Collect only reading scores, explain the use, keep joining opt-in. Students who say no lose access to the school's free tutoring games. Accuracy is checked per group and teachers review flags.", "Collect only reading scores; explain the use; opt-in; no punishment for a no. Ship it after it scores 95% overall on its own training students, and let it assign labels automatically with no review."], "a": 1, "hint": "Check each plan against all five principles: the right plan has no missing piece.", "why": "The choice that starts with 'Collect only reading scores; explain the use first' is the only one with every piece: minimal data, explained use, opt-in with no penalty, per-group testing on fresh data, and a human reviewing flags. The first choice collects far more data than the job needs. The third is not opt-in (pre-ticked). The fourth punishes people who say no, so consent is not real. The fifth trusts one overall number measured on training data and has no human in the loop.", "tested": "Responsible AI is the combination: minimal data, explained use, real opt-in, per-group testing on fresh data, and a human reviewing flags. Dropping any piece fails."},
+ "cheat": "Real consent explains first, opts in, never punishes; report per-group accuracy; flags need human review; reward what you truly want.",
+ "explain": [{ "q": "Why can a detector that is 95% accurate still flag mostly innocent people?", "a": "Few people actually cheat · small false alarm rate on many honest people adds up · a flag means look closer, human reviews" }, { "q": "How can a robot or game agent get a high reward while doing the wrong thing, and how would you fix the reward?", "a": "It games the literal rule (reward hacking) · hides the mess instead of cleaning · reward the true goal and check beneath the surface" }]
 });
 
 </script>
@@ -2583,64 +2656,65 @@ window.LEVELS.push({
   ],
   tryit: "Pick a program, press Next step, and watch the variable table. That table is how you'll trace every code question on the test.",
   practice: [
-    { d: 1, q: 'What does this print?', code: 'x = 5\nx = x + 3\nprint(x)', choices: ['5', '3', '8', '53', 'An error'], a: 2, hint: 'Take what is in the box, add 3, put it back.', why: 'x starts at 5. Then x becomes 5 + 3 = 8. Prints 8.' },
-    { d: 1, q: 'What does this print?', code: 'nums = [10, 20, 30]\nprint(nums[1])', choices: ['10', '20', '30', '[10, 20]', 'An error'], a: 1, hint: 'Python counts from 0.', why: 'Spot 0 is 10, spot 1 is 20. Prints 20.' },
-    { d: 2, q: 'What does this print?', code: 'total = 0\nfor i in range(4):\n    total += i\nprint(total)', choices: ['10', '4', '3', '0', '6'], a: 4, hint: 'range(4) is 0, 1, 2, 3. Not 1 to 4!', why: '0 + 1 + 2 + 3 = 6. If you said 10 you counted 1 to 4.' },
-    { d: 2, q: 'What does this print?', code: 'def f(x):\n    return max(0, x - 2)\n\nprint(f(5) + f(1))', choices: ['3', '2', '4', '-1', '6'], a: 0, hint: 'Work out f(5) and f(1) separately first.', why: 'f(5) = max(0, 3) = 3. f(1) = max(0, −1) = 0. 3 + 0 = 3. Choice B forgot the max.' },
-    { d: 2, q: 'What does this print?', code: 'grid = [[1, 2],\n        [3, 4],\n        [5, 6]]\nprint(grid[2][1])', choices: ['4', '5', '3', '6', 'An error'], a: 3, hint: 'First pick the row, then the spot. Both start at 0.', why: 'grid[2] is row 2 = [5, 6]. Spot 1 of that is 6.' },
-    { d: 3, q: 'What does this print?', code: 'a = [1, 2, 3]\nb = a\nb[0] = 9\nprint(a[0])', choices: ['1', '0', '3', '9', 'An error'], a: 3, hint: 'Is b a copy, or another name for the same list?', why: 'b = a makes b a second name for the SAME list. Changing b[0] changes a[0]. Prints 9.' },
-    { d: 3, q: 'What does this print?', code: 'count = 0\nfor r in range(3):\n    for c in range(r):\n        count += 1\nprint(count)', choices: ['9', '3', '6', '2', '0'], a: 1, hint: 'Make a table: for each r, how many times does the inner loop run?', why: 'r = 0: range(0) runs 0 times. r = 1: once. r = 2: twice. 0 + 1 + 2 = 3.' },
-    { d: 3, q: 'On a question you can cross out 2 of the 5 choices for sure. How many MORE points, on average, does guessing among the rest earn than leaving it blank?', code: '', choices: ['0', '0.5', '1', '2.5', '6'], a: 2, hint: '3 choices left. Expected points = probability × 7.5.', why: 'Guess: 7.5 × 1/3 = 2.5. Blank: 1.5. Difference 2.5 − 1.5 = 1. (D forgot to subtract the blank.)' },
+    { d: 1, q: 'What does this print?', code: 'x = 5\nx = x + 3\nprint(x)', choices: ['5', '3', '8', '53', 'An error'], a: 2, hint: 'Take what is in the box, add 3, put it back.', why: 'x starts at 5. Then x becomes 5 + 3 = 8. Prints 8.', tested: "A variable is a box you overwrite. x = x + 3 means read the box, add, store it back, so the order of the lines is the whole story." },
+    { d: 1, q: 'What does this print?', code: 'nums = [10, 20, 30]\nprint(nums[1])', choices: ['10', '20', '30', '[10, 20]', 'An error'], a: 1, hint: 'Python counts from 0.', why: 'Spot 0 is 10, spot 1 is 20. Prints 20.', tested: "Lists count from 0, so index 1 is the second box. Label the positions starting at zero before reading anything." },
+    { d: 2, q: 'What does this print?', code: 'total = 0\nfor i in range(4):\n    total += i\nprint(total)', choices: ['10', '4', '3', '0', '6'], a: 4, hint: 'range(4) is 0, 1, 2, 3. Not 1 to 4!', why: '0 + 1 + 2 + 3 = 6. If you said 10 you counted 1 to 4.', tested: "range(n) stops just before n, so range(4) gives 0, 1, 2, 3. A loop adds once per value: be the machine and track the running total." },
+    { d: 2, q: 'What does this print?', code: 'def f(x):\n    return max(0, x - 2)\n\nprint(f(5) + f(1))', choices: ['3', '2', '4', '-1', '6'], a: 0, hint: 'Work out f(5) and f(1) separately first.', why: 'f(5) = max(0, 3) = 3. f(1) = max(0, −1) = 0. 3 + 0 = 3. Choice B forgot the max.', tested: "A function is a mini-machine: plug in, follow its rule, return. max(0, v) clips negatives to zero, an idea that returns later as ReLU." },
+    { d: 2, q: 'What does this print?', code: 'grid = [[1, 2],\n        [3, 4],\n        [5, 6]]\nprint(grid[2][1])', choices: ['4', '5', '3', '6', 'An error'], a: 3, hint: 'First pick the row, then the spot. Both start at 0.', why: 'grid[2] is row 2 = [5, 6]. Spot 1 of that is 6.', tested: "A grid is a list of lists: the first index picks the row, the second picks the spot in that row. Both count from 0." },
+    { d: 3, q: 'What does this print?', code: 'a = [1, 2, 3]\nb = a\nb[0] = 9\nprint(a[0])', choices: ['1', '0', '3', '9', 'An error'], a: 3, hint: 'Is b a copy, or another name for the same list?', why: 'b = a makes b a second name for the SAME list. Changing b[0] changes a[0]. Prints 9.', tested: "b = a gives the same list a second name, not a copy. Change it through either name and both see it." },
+    { d: 3, q: 'What does this print?', code: 'count = 0\nfor r in range(3):\n    for c in range(r):\n        count += 1\nprint(count)', choices: ['9', '3', '6', '2', '0'], a: 1, hint: 'Make a table: for each r, how many times does the inner loop run?', why: 'r = 0: range(0) runs 0 times. r = 1: once. r = 2: twice. 0 + 1 + 2 = 3.', tested: "Nested loops multiply work, and range(0) runs zero times. Trace each outer value to count how often the inner loop runs." },
+    { d: 3, q: 'On a question you can cross out 2 of the 5 choices for sure. How many MORE points, on average, does guessing among the rest earn than leaving it blank?', code: '', choices: ['0', '0.5', '1', '2.5', '6'], a: 2, hint: '3 choices left. Expected points = probability × 7.5.', why: 'Guess: 7.5 × 1/3 = 2.5. Blank: 1.5. Difference 2.5 − 1.5 = 1. (D forgot to subtract the blank.)', tested: "A guess has an expected value, and crossing out choices raises it. A blind guess is worth about a blank, so guess only after eliminating." },
   ],
-  expert: {"q": "What does this program print? (Careful: one line makes a true copy, one does not.)", "code": "def bump(lst, k):\n    for i in range(len(lst)):\n        lst[i] += k * i\n    return lst\n\na = [1, 2, 3]\nb = a\nc = [x for x in a]\nbump(b, 2)\nc = bump(c, 1)\nprint(sum(a) * 10 + sum(c))", "choices": ["69", "165", "132", "129", "189"], "a": 3, "hint": "Draw the lists. Which names point at the very same list?", "why": "<code>b = a</code> is the same list, so <code>bump(b, 2)</code> makes a = [1, 4, 7] (sum 12). The list maker built a real copy c = [1, 2, 3]; <code>bump(c, 1)</code> makes [1, 3, 5] (sum 9). Print 12 × 10 + 9 = 129."},
+  expert: {"q": "What does this program print? (Careful: one line makes a true copy, one does not.)", "code": "def bump(lst, k):\n    for i in range(len(lst)):\n        lst[i] += k * i\n    return lst\n\na = [1, 2, 3]\nb = a\nc = [x for x in a]\nbump(b, 2)\nc = bump(c, 1)\nprint(sum(a) * 10 + sum(c))", "choices": ["69", "165", "132", "129", "189"], "a": 3, "hint": "Draw the lists. Which names point at the very same list?", "why": "<code>b = a</code> is the same list, so <code>bump(b, 2)</code> makes a = [1, 4, 7] (sum 12). The list maker built a real copy c = [1, 2, 3]; <code>bump(c, 1)</code> makes [1, 3, 5] (sum 9). Print 12 × 10 + 9 = 129.", tested: "Assignment shares a list while copying duplicates it. A function that edits a list in place changes every name pointing to it, so track which list each call touches."},
   cheat: 'Find the rule, be the machine, hunt the answers. Python counts from 0.',
+  explain: [{"q":"Why is it better to find the rule than to memorize the answer to a practice question?","a":"Tests reuse the idea with new numbers · memorized answers break · rule lets you play the machine and check each choice"},{"q":"Why does b = a not make a separate copy of a list, and why does that matter?","a":"Both names point to the same list · change through one shows in the other · a true copy is a new list"}],
 });
 
 // Official sample problems (USA-J-AIO sample paper), used as each level's boss fight.
 window.SAMPLE_URL = 'https://www.usaaio.org/attachments/usa-j-aio-sample-problems.pdf';
 window.BOSSES = {
-  'what-is-ai': [[3, 'Match three projects to supervised / unsupervised / reinforcement', 'E', 'Pictures paired with correct names = supervised. Grouping unlabeled things = unsupervised. Points for good actions = reinforcement.'],
-    [4, 'Bus arrival minutes and "crowded?": regression or classification?', 'A', 'Minutes is "how much?" (regression). Crowded is "which bucket?" (classification), even if stored as 1/0.']],
-  vectors: [[1, 'Write the pet-photo vector', 'C', 'Ears 1, collar 1, stripes 0, tail hidden 0, indoors 1 → [1, 1, 0, 0, 1].'],
-    [7, 'Which listener splits plays in the same proportions?', 'B', '[2, 0, 4, 2, 6] ÷ 2 = [1, 0, 2, 1, 3].'],
-    [32, 'Best possible accuracy when the encoder keeps only some features', 'D', 'Encoder P sees identical twins with different labels → best 50%. Lid alone splits R and S perfectly → 100%.']],
-  matrices: [[13, 'Fill in the blank to transpose the image', 'A', 'new[c][r] = old[r][c], so image[r][c].'],
-    [14, 'Recommender: which statement is guaranteed?', 'B', 'Books 1 and 3 have identical columns [2, 0] in V, so every reader always scores them the same.'],
-    [15, 'Which pair of moves reaches every point?', 'A', '[1, 1] and [1, −1] point in different directions. Every other pair is stuck on one line.'],
-    [16, 'Features now arrive as [s, r]: which matrix?', 'D', '2r + s = 1·s + 2·r → row [1, 2]. r + 3s = 3·s + 1·r → row [3, 1].'],
-    [29, 'Which encoder can be undone?', 'A', 'From x + y and x − y you can solve for both. Q stores 2x + 2y, just double the first number.'],
-    [30, 'What stays true after every application?', 'C', '[2, 0] → [4, 2] → [10, 8]. (2x + y) − (x + 2y) = x − y, so the gap stays 2.'],
-    [31, 'When does turn(stretch(p)) equal stretch(turn(p))?', 'C', '[−y, 2x] vs [−2y, x] needs y = 2y and 2x = x, so only [0, 0].']],
+  'what-is-ai': [[3, 'Match three projects to supervised / unsupervised / reinforcement', 'E', 'Pictures paired with correct names = supervised. Grouping unlabeled things = unsupervised. Points for good actions = reinforcement.', "Learning type depends on the feedback: correct answers (supervised), none (unsupervised), or rewards (reinforcement). Sort each project by the feedback it gets."],
+    [4, 'Bus arrival minutes and "crowded?": regression or classification?', 'A', 'Minutes is "how much?" (regression). Crowded is "which bucket?" (classification), even if stored as 1/0.', "The task type depends on the output: an amount is regression, a bucket is classification, even when the bucket is stored as 1 or 0."]],
+  vectors: [[1, 'Write the pet-photo vector', 'C', 'Ears 1, collar 1, stripes 0, tail hidden 0, indoors 1 → [1, 1, 0, 0, 1].', "A vector is a fixed-order list of features, with yes/no as 1/0. Each spot must keep one meaning for every example."],
+    [7, 'Which listener splits plays in the same proportions?', 'B', '[2, 0, 4, 2, 6] ÷ 2 = [1, 0, 2, 1, 3].', "Same proportions means one constant multiplier across every spot. Divide to find it, then scale the whole vector."],
+    [32, 'Best possible accuracy when the encoder keeps only some features', 'D', 'Encoder P sees identical twins with different labels → best 50%. Lid alone splits R and S perfectly → 100%.', "Features set a ceiling on accuracy: identical vectors with different labels cap the best score. Choose features that separate the classes."]],
+  matrices: [[13, 'Fill in the blank to transpose the image', 'A', 'new[c][r] = old[r][c], so image[r][c].', "Transpose swaps rows and columns, so new[c][r] = old[r][c]. Index order carries the meaning."],
+    [14, 'Recommender: which statement is guaranteed?', 'B', 'Books 1 and 3 have identical columns [2, 0] in V, so every reader always scores them the same.', "Identical columns mean identical contributions, so the outputs always match. Check what the structure forces before claiming anything else."],
+    [15, 'Which pair of moves reaches every point?', 'A', '[1, 1] and [1, −1] point in different directions. Every other pair is stuck on one line.', "To reach every point you need two moves in different directions. Moves along the same line only reach that line."],
+    [16, 'Features now arrive as [s, r]: which matrix?', 'D', '2r + s = 1·s + 2·r → row [1, 2]. r + 3s = 3·s + 1·r → row [3, 1].', "Reordering the inputs reorders the matrix columns. Rebuild each row so each coefficient sits under the input it multiplies."],
+    [29, 'Which encoder can be undone?', 'A', 'From x + y and x − y you can solve for both. Q stores 2x + 2y, just double the first number.', "A machine can be undone only if no information is lost. Two different mixes (sum and difference) keep it; a doubled copy collapses it."],
+    [30, 'What stays true after every application?', 'C', '[2, 0] → [4, 2] → [10, 8]. (2x + y) − (x + 2y) = x − y, so the gap stays 2.', "Look for what a repeated move keeps unchanged, an invariant. Spotting what stays fixed beats grinding through each step."],
+    [31, 'When does turn(stretch(p)) equal stretch(turn(p))?', 'C', '[−y, 2x] vs [−2y, x] needs y = 2y and 2x = x, so only [0, 0].', "Order matters for matrices: the two orders agree only for special inputs, here just the origin."]],
   stats: [],
-  neuron: [[2, 'What should F(x) output to pass x through?', 'E', 'x + F(x) = x only when F(x) = 0, the zero vector.'],
-    [5, 'Danger goes from 5 to 6. What happens to the output?', 'E', '2·2 − 5 − 1 = −2 → 0. 2·2 − 6 − 1 = −3 → 0. Stays 0. (A forgot ReLU.)'],
-    [21, 'Robot memory gates: which change does nothing?', 'A', 'Memory 4 → 4 → 2 → 2. The first candidate is multiplied by write = 0, so 99 changes nothing.'],
-    [36, 'Red, Blue, Red: what makes it possible?', 'C', 'Blue sits in the middle. Straight-line layers can only cut once; the bend |x − 1| picks out the middle.']],
-  learning: [[10, 'What does the predict code print?', 'D', 'First call uses weight 2 → 6, then bumps the shared weight to 3. Second call → 9.'],
-    [23, 'Weights after the first batch update (P, Q)', 'D', 'P: average +1 → 6. Q: (1 + 1 − 3 − 3) ÷ 4 = −1 → 4.'],
-    [24, 'What happens to the prediction after the update?', 'C', 'Prediction 4, error 2, new w = −1.8, new prediction 3.6: farther from 6. You would need w = −3.']],
-  overfitting: [[17, 'How should the team do its final evaluation?', 'E', 'The 90% was picked as the best of 100 tries, so it is optimistic. Freeze the choice and test on an untouched set.'],
-    [19, 'Which plan best tests new objects?', 'B', 'Use the 100-object set and hold out WHOLE objects that training never saw.'],
-    [25, 'How should the average use only information available by day t?', 'E', 'Average only the sales from the start through day t. No peeking at the future.']],
-  judging: [[11, 'Absolute error vs squared error: what changes?', 'D', 'Absolute: 6 vs 6, a tie. Squared: 36 vs 12, Q wins.'],
-    [12, 'Threshold lowered from 0.8 to 0.5: what changes?', 'B', 'At 0.8 only P. At 0.5 P, Q and R: one more faulty (R) and one good false alarm (Q). Scores unchanged.'],
-    [33, 'Two detectors: accuracy vs cost', 'C', 'P: 990/1000 = 99%, cost 10 × 10 = 100. Q: 978/1000 = 97.8%, cost 2 × 10 + 20 = 40.'],
-    [38, 'What do the cheating flags really mean?', 'D', 'Crowd of 1,000: 8 cheaters flagged, 99 honest flagged. 8 of 107 ≈ 7.5%. A flag means "review", not guilty.']],
-  classic: [[9, 'Recycling decision tree after cleaning', 'E', 'The can is metal → recycling both times. The tray: dirty → landfill, clean → recycling.'],
-    [18, 'Fox or dog for k = 1, 3, 5?', 'E', 'k=1 fox. k=3 fox, dog, dog → dog. k=5: 3 fox vs 2 dog → fox. One example can\'t tell which k is best.'],
-    [40, 'Smallest number the majority vote could get right', 'B', '3 voters × 2 wrong = 6 wrong answers. A team mistake needs 2 of them, so at most 3 team mistakes → 7 right.']],
+  neuron: [[2, 'What should F(x) output to pass x through?', 'E', 'x + F(x) = x only when F(x) = 0, the zero vector.', "A skip connection adds the input back, so passing x through unchanged needs the block to output exactly zero."],
+    [5, 'Danger goes from 5 to 6. What happens to the output?', 'E', '2·2 − 5 − 1 = −2 → 0. 2·2 − 6 − 1 = −3 → 0. Stays 0. (A forgot ReLU.)', "ReLU clips negative scores to 0, so a change inside the flat zone changes nothing. Apply ReLU before concluding."],
+    [21, 'Robot memory gates: which change does nothing?', 'A', 'Memory 4 → 4 → 2 → 2. The first candidate is multiplied by write = 0, so 99 changes nothing.', "A gate multiplies by a 0-to-1 knob: a write of 0 blocks the candidate completely, so changing the blocked value has no effect."],
+    [36, 'Red, Blue, Red: what makes it possible?', 'C', 'Blue sits in the middle. Straight-line layers can only cut once; the bend |x − 1| picks out the middle.', "Without a bend, stacked layers make one straight line. A red-blue-red pattern needs a nonlinearity like |x - 1|."]],
+  learning: [[10, 'What does the predict code print?', 'D', 'First call uses weight 2 → 6, then bumps the shared weight to 3. Second call → 9.', "Predicting should only read weights. Code that changes weights while predicting makes the same question return different answers."],
+    [23, 'Weights after the first batch update (P, Q)', 'D', 'P: average +1 → 6. Q: (1 + 1 − 3 − 3) ÷ 4 = −1 → 4.', "A batch update averages the pushes of its examples. The sign and size of error x input for each example decide the net direction."],
+    [24, 'What happens to the prediction after the update?', 'C', 'Prediction 4, error 2, new w = −1.8, new prediction 3.6: farther from 6. You would need w = −3.', "A step can overshoot: with too big a step the new prediction ends farther from the target. Check the result, not just the update rule."]],
+  overfitting: [[17, 'How should the team do its final evaluation?', 'E', 'The 90% was picked as the best of 100 tries, so it is optimistic. Freeze the choice and test on an untouched set.', "A score picked as the best of many tries is optimistic. Freeze the choice, then report on fresh untouched data."],
+    [19, 'Which plan best tests new objects?', 'B', 'Use the 100-object set and hold out WHOLE objects that training never saw.', "To test on new objects, hold out whole objects, not single photos. Otherwise training has look-alikes of the test items."],
+    [25, 'How should the average use only information available by day t?', 'E', 'Average only the sales from the start through day t. No peeking at the future.', "A feature may use only information available at prediction time. An average for day t can include days up to t, never later ones."]],
+  judging: [[11, 'Absolute error vs squared error: what changes?', 'D', 'Absolute: 6 vs 6, a tie. Squared: 36 vs 12, Q wins.', "Absolute error counts misses plainly; squared error punishes the single big miss. The same total can give opposite winners."],
+    [12, 'Threshold lowered from 0.8 to 0.5: what changes?', 'B', 'At 0.8 only P. At 0.5 P, Q and R: one more faulty (R) and one good false alarm (Q). Scores unchanged.', "Lowering the threshold flags more items, catching more real ones and adding false alarms, while the scores stay the same."],
+    [33, 'Two detectors: accuracy vs cost', 'C', 'P: 990/1000 = 99%, cost 10 × 10 = 100. Q: 978/1000 = 97.8%, cost 2 × 10 + 20 = 40.', "Accuracy and cost can disagree: a model with fewer mistakes may cost more if its mistakes are the expensive kind."],
+    [38, 'What do the cheating flags really mean?', 'D', 'Crowd of 1,000: 8 cheaters flagged, 99 honest flagged. 8 of 107 ≈ 7.5%. A flag means "review", not guilty.', "Count a crowd of 1,000: with rare cheating, most flags can be honest people. A flag means review, not guilty."]],
+  classic: [[9, 'Recycling decision tree after cleaning', 'E', 'The can is metal → recycling both times. The tray: dirty → landfill, clean → recycling.', "A decision tree asks questions in order and each answer picks a branch. Follow the tree for each item down to its leaf."],
+    [18, 'Fox or dog for k = 1, 3, 5?', 'E', 'k=1 fox. k=3 fox, dog, dog → dog. k=5: 3 fox vs 2 dog → fox. One example can\'t tell which k is best.', "k-nearest neighbors takes a majority vote of the k closest examples, so the answer can change with k. One example cannot tell which k is best."],
+    [40, 'Smallest number the majority vote could get right', 'B', '3 voters × 2 wrong = 6 wrong answers. A team mistake needs 2 of them, so at most 3 team mistakes → 7 right.', "A majority vote fails on an item only if most voters are wrong there. Counting wrong votes shows the most team mistakes possible."]],
   logistic: [],
-  unsupervised: [[22, 'Nearest center before and after the unit change', 'A', 'Before: A at distance² 9, B at 4 → B. After ×10: B is 400, A still 9 → A.']],
-  vision: [[26, 'Which kernel gives a positive response that ignores brighter lighting?', 'E', 'Each row −40 + 160 = 120 (total 360). With +20: −60 + 180 = 120 again, because −1 and +1 cancel. C gives −360.'],
-    [27, 'Max vs sum of filter responses', 'C', 'P → [2, 0, 2, 0]: max 2, sum 4. Q → [0, 2, 0, 0]: max 2, sum 2.'],
-    [28, 'Sensors passing sums to neighbors: A\'s final value', 'D', 'Round 1: B = 1 + 4 = 5. Round 2: A = 5. D is too far away to reach A in two rounds → (5, 5).']],
-  language: [[34, 'Block the card whose value is 0', 'C', '3 + 0 + 1 = 4. Blocked: (3 + 1) ÷ (2/3) = 6.'],
-    [37, 'Greedy output and most probable caption', 'A', 'Greedy: cats (0.6) → sleep (0.6). Best whole caption: robots sleep 0.4 > cats sleep 0.36.'],
-    [39, 'Stop word 3 reaching the prediction', 'B', 'Layer 2 reads layer-1 positions 1 and 2, and both carry word 3. Cut both paths.']],
-  generative: [[6, 'Why can diffusion training supply targets automatically?', 'B', 'The program added the noise itself, so it knows the answer.'],
-    [35, 'Which reconstruction minimizes squared error?', 'D', 'Both pictures have sum 1, so they look identical to the decoder. The best single answer is their average [½, ½].']],
-  ethics: [[8, 'Which recording plan meets both goals?', 'B', 'Explains first, asks people to opt in, and those who decline still join the same activities.'],
-    [20, 'Best plan for the rare accent', 'A', 'Add recordings from Q, then evaluate each group separately on fresh examples.']],
+  unsupervised: [[22, 'Nearest center before and after the unit change', 'A', 'Before: A at distance² 9, B at 4 → B. After ×10: B is 400, A still 9 → A.', "Clustering relies on distance, so changing units changes which center is nearest. Scale features before clustering."]],
+  vision: [[26, 'Which kernel gives a positive response that ignores brighter lighting?', 'E', 'Each row −40 + 160 = 120 (total 360). With +20: −60 + 180 = 120 again, because −1 and +1 cancel. C gives −360.', "A kernel whose weights cancel ignores a uniform brightness shift. Edge detectors respond to differences, not to brightness."],
+    [27, 'Max vs sum of filter responses', 'C', 'P → [2, 0, 2, 0]: max 2, sum 4. Q → [0, 2, 0, 0]: max 2, sum 2.', "Max keeps the strongest response and sum keeps the total. They answer different questions: is it present, or how much overall?"],
+    [28, 'Sensors passing sums to neighbors: A\'s final value', 'D', 'Round 1: B = 1 + 4 = 5. Round 2: A = 5. D is too far away to reach A in two rounds → (5, 5).', "Information passes one hop per round, so after two rounds a node only hears from sensors within two steps."]],
+  language: [[34, 'Block the card whose value is 0', 'C', '3 + 0 + 1 = 4. Blocked: (3 + 1) ÷ (2/3) = 6.', "Attention is a weighted average. Blocking a word means rescaling the remaining weights so they add to 1 again."],
+    [37, 'Greedy output and most probable caption', 'A', 'Greedy: cats (0.6) → sleep (0.6). Best whole caption: robots sleep 0.4 > cats sleep 0.36.', "Picking the likeliest word at each step (greedy) can miss the likeliest whole caption. The best step is not always the best sentence."],
+    [39, 'Stop word 3 reaching the prediction', 'B', 'Layer 2 reads layer-1 positions 1 and 2, and both carry word 3. Cut both paths.', "Information flows forward through layers, so hiding a word means cutting every route from it to the prediction, not just one."]],
+  generative: [[6, 'Why can diffusion training supply targets automatically?', 'B', 'The program added the noise itself, so it knows the answer.', "Diffusion training makes its own answers: add known noise to a clean picture, then train the model to predict that noise."],
+    [35, 'Which reconstruction minimizes squared error?', 'D', 'Both pictures have sum 1, so they look identical to the decoder. The best single answer is their average [½, ½].', "When a decoder cannot tell two inputs apart, the best squared-error answer is their average. The mean minimizes squared error."]],
+  ethics: [[8, 'Which recording plan meets both goals?', 'B', 'Explains first, asks people to opt in, and those who decline still join the same activities.', "Fair data collection gets informed, opt-in consent and lets those who decline still take part. Consent without penalty."],
+    [20, 'Best plan for the rare accent', 'A', 'Add recordings from Q, then evaluate each group separately on fresh examples.', "Rare groups get worse results when ignored. Add data for them and evaluate each group separately on fresh examples."]],
 };
 window.EXAM_KEY = 'CEEAEBBBEDDBABADEEBAAADCECDACCDCCDCACDBB';
 
@@ -3034,6 +3108,7 @@ window.TOYS = (() => {
   const levelAcc = (l) => { const t = ids(l).concat(l.expert ? [l.id + ':x'] : []).map(i => S.done[i]).filter(Boolean); return t.length >= 3 ? t.filter(d => d.ok).length / t.length : null; };
   const predict = () => { let sc = 0; const gaps = []; L.forEach(l => { const w = bosses(l).length, a = levelAcc(l), per = a === null ? 1.5 : Math.max(7.5 * a, 1.5); sc += w * per; if (w) gaps.push([l, w * (7.5 - per), w, a]); }); return { sc: Math.round(sc), gaps: gaps.sort((x, y) => y[1] - x[1]).slice(0, 3), seen: L.filter(l => levelAcc(l) !== null).length }; };
   const mistakes = () => Object.keys(S.done).filter(id => /:(\d+|x)$/.test(id) && S.done[id] && S.done[id].ok === false && !S.fixed[id]);
+  const tested = (t) => t ? `<div class="tested"><b>This tested:</b> ${t}</div>` : '';
   const rank = (x) => x >= maxXP * 0.85 ? 'AI Olympiad Expert' : x >= maxXP * 0.6 ? 'Model Trainer' : x >= maxXP * 0.3 ? 'Data Detective' : x > 0 ? 'Robot Rookie' : 'Brand-new robot';
 
   // sound effects (only after a tap, as browsers require)
@@ -3073,12 +3148,15 @@ window.TOYS = (() => {
   };
 
   // ---------- LEVEL: one screen at a time ----------
-  const steps = (l) => { const pz = l.practice.length >= 8 ? 5 : -1; return [...(pz >= 0 ? [{ k: 'q', i: pz, pz: true }] : []), { k: 'story' }, { k: 'toy' }, ...l.learn.map((_, i) => ({ k: 'learn', i })), ...l.practice.map((_, i) => ({ k: 'q', i })).filter(s => s.i !== pz), ...bosses(l).map((_, i) => ({ k: 'boss', i })), ...(l.expert ? [{ k: 'x' }] : []), { k: 'end' }]; };
+  const steps = (l) => { const pz = l.practice.length >= 8 ? 5 : -1; return [...(pz >= 0 ? [{ k: 'q', i: pz, pz: true }] : []), { k: 'story' }, { k: 'toy' }, ...l.learn.map((_, i) => ({ k: 'learn', i })), ...l.practice.map((_, i) => ({ k: 'q', i })).filter(s => s.i !== pz), ...bosses(l).map((_, i) => ({ k: 'boss', i })), ...(l.expert ? [{ k: 'x' }] : []), ...(l.explain ? [{ k: 'say' }] : []), { k: 'end' }]; };
   const qState = (l, st) => st.k === 'x' ? S.done[l.id + ':x'] : st.k === 'q' ? S.done[l.id + ':' + st.i] : st.k === 'boss' ? S.done[l.id + ':b' + bosses(l)[st.i][0]] : null;
 
   const stick = (c) => c.term || c.mathcounts ? `<div class="stickers">${c.term ? `<div class="sticker"><span class="t">New words</span>${c.term}</div>` : ''}${c.mathcounts ? `<div class="sticker"><span class="t">MATHCOUNTS link</span>${c.mathcounts}</div>` : ''}</div>` : '';
   const screen = (l, st, idx, total) => {
     if (st.k === 'story') return `<div class="panel"><span class="kicker">Level ${l.n}</span><p class="hook">${HOOK[l.id] || ''}</p><details class="more"><summary>The comic (20 seconds)</summary>${l.story.map(s => `<div class="say ${s.who}">${face(s.who)}<div class="bub">${s.text}</div></div>`).join('')}</details></div>`;
+    if (st.k === 'say') return `<div class="panel"><span class="kicker">Explain it to Dad</span><h2>Can you say it out loud?</h2><p class="note">If you can explain it, you know it. Find Dad (or anyone) and answer these in your own words. No looking back.</p>
+      ${l.explain.map((e, i) => { const k = l.id + ':e' + i, ok = S.done[k]; return `<div class="explain"><p class="qtext">${i + 1}. ${e.q}</p><details class="more"><summary>For Dad: a good answer mentions</summary><div class="body">${e.a.split(' · ').map(x => `✓ ${x}`).join('<br>')}</div></details>
+        <div class="row-btns">${ok ? `<span class="pill d1">✓ Explained · +10 XP</span>` : `<button class="btn" data-say="${k}">✓ Dad says I nailed it (+10 XP)</button>`}</div></div>`; }).join('')}</div>`;
     if (st.k === 'toy') return `<div class="panel"><span class="kicker">Play with it</span><p class="toyp">${l.tryit}</p><div id="toy"></div></div>`;
     if (st.k === 'learn') { const c = l.learn[st.i]; return `<div class="panel lcard"><span class="kicker">Idea ${st.i + 1} of ${l.learn.length} · ${c.h}</span>
       ${c.tldr ? `<p class="tldr">${c.tldr}</p>${c.ex ? `<div class="ex">${esc(c.ex)}</div>` : ''}<details class="more"><summary>Tell me more</summary><div class="body">${c.html}</div>${stick(c)}</details>` : `<h3>${c.h}</h3><div class="body">${c.html}</div>${stick(c)}`}</div>`; }
@@ -3089,12 +3167,12 @@ window.TOYS = (() => {
       return `<div class="panel" data-id="${id}">${st.pz && !s ? `<p class="note">Try it before the lesson. Crack it and you can skip the lesson.</p>` : ''}<div class="qtop">${pills}${combo > 1 ? `<span class="combo">🔥 ${combo} in a row</span>` : ''}</div>
         <p class="qtext">${p.q}</p>${p.code ? `<pre>${esc(p.code)}</pre>` : ''}
         <div class="ch">${p.choices.map((c, k) => `<button data-k="${k}" ${s ? 'disabled' : ''} class="${s ? (k === p.a ? 'right' : k === s.pick ? 'wrong' : '') : ''}"><span class="lt">${LET[k]}</span><span>${c}</span></button>`).join('')}</div>
-        ${s ? `<div class="react">${face(s.ok ? 'bitsy' : 'pixel')}<div class="bub">${s.msg || (s.ok ? YAY[0] : OOPS[0])}</div></div><div class="why"><b>How it works:</b> ${p.why}</div>${after}` : `<button class="hint">💡 Hint (half XP)</button>${S.done[id + ':h'] ? `<div class="hintx">💡 ${esc(p.hint)}</div>` : ''}`}</div>`; }
-    if (st.k === 'boss') { const [num, ask, ans, why] = bosses(l)[st.i], id = l.id + ':b' + num, s = S.done[id];
+        ${s ? `<div class="react">${face(s.ok ? 'bitsy' : 'pixel')}<div class="bub">${s.msg || (s.ok ? YAY[0] : OOPS[0])}</div></div><div class="why"><b>How it works:</b> ${p.why}</div>${tested(p.tested)}${after}` : `<button class="hint">💡 Hint (half XP)</button>${S.done[id + ':h'] ? `<div class="hintx">💡 ${esc(p.hint)}</div>` : ''}`}</div>`; }
+    if (st.k === 'boss') { const [num, ask, ans, why, tst] = bosses(l)[st.i], id = l.id + ':b' + num, s = S.done[id];
       return `<div class="panel" data-id="${id}"><div class="qtop"><span class="pill boss">⚔️ BOSS FIGHT</span><span class="pill">Real Olympiad question</span><span class="pill">+${XP.boss} XP</span></div>
         <p class="qtext">Open the <a href="${window.SAMPLE_URL}">official sample paper</a> and find <b>problem #${num}</b>: ${esc(ask)}.</p><p class="note">Use the detective steps: find the rule, be the machine, hunt the answers. Then tap your letter.</p>
         <div class="ch abc">${[...LET].map(k => `<button data-k="${k}" data-ans="${ans}" ${s ? 'disabled' : ''} class="${s ? (k === ans ? 'right' : k === s.pick ? 'wrong' : '') : ''}">${k}</button>`).join('')}</div>
-        ${s ? `<div class="react">${face(s.ok ? 'bitsy' : 'pixel')}<div class="bub">${s.ok ? 'BOSS DEFEATED! 🎉' : 'The boss wins this round. Read how it works, then come back stronger.'}</div></div><div class="why"><b>Answer ${ans}:</b> ${esc(why)}</div>` : ''}</div>`; }
+        ${s ? `<div class="react">${face(s.ok ? 'bitsy' : 'pixel')}<div class="bub">${s.ok ? 'BOSS DEFEATED! 🎉' : 'The boss wins this round. Read how it works, then come back stronger.'}</div></div><div class="why"><b>Answer ${ans}:</b> ${esc(why)}</div>${tested(tst)}` : ''}</div>`; }
     const s = solved(l), n = ids(l).length, next = L.find(x => x.n === l.n + 1);
     return `<div class="panel done-screen"><span class="kicker">Level complete!</span><div class="badge">${l.badge.icon}</div><h2>${testedOut(l) ? '⚡ Tested out! ' : ''}${s === n ? 'Badge unlocked: ' + esc(l.badge.name) : 'Level finished!'}</h2><p class="score">${s} / ${n} ⭐</p>
       <p>${s === n ? 'Perfect level. Bitsy is doing a victory dance.' : 'Go back and retry the ones you missed (tap the pink bars above) to unlock the badge.'}</p><div class="sticker term" style="display:inline-block;margin:6px auto 14px"><span class="t">REMEMBER</span>${l.cheat}</div>
@@ -3116,7 +3194,7 @@ window.TOYS = (() => {
     let body;
     if (e.done) {
       let sc = 0; const rows = [...Array(40)].map((_, i) => { const a = e.ans[i + 1], k = window.EXAM_KEY[i]; sc += !a ? 1.5 : a === k ? 7.5 : 0; const lv = L.find(l => bosses(l).some(b => b[0] === i + 1)); return `<span class="eq ${!a ? '' : a === k ? 'ok' : 'bad'}">#${i + 1} ${a || '–'}${a && a !== k ? ' → ' + k : ''}${a !== k && lv ? ` <a href="#level-${lv.n}">L${lv.n}</a>` : ''}</span>`; }).join('');
-      body = `<div class="panel done-screen"><span class="kicker">Results</span><p class="score">${sc} / 300</p><h2>${sc >= 200 ? '🏆 Boss slayer!' : sc >= 150 ? '💪 Strong!' : '📈 Keep levelling up!'}</h2><div class="eqs">${rows}</div><p>Wrong ones link to the level that teaches them.</p><div class="row-btns" style="justify-content:center"><button id="er" class="btn go">Retake the exam</button></div></div>`;
+      body = `<div class="panel done-screen"><span class="kicker">Results</span><p class="score">${sc} / 300</p><h2>${sc >= 200 ? '🏆 Boss slayer!' : sc >= 150 ? '💪 Strong!' : '📈 Keep levelling up!'}</h2><div class="eqs">${rows}</div><p>Wrong ones link to the level that teaches them.</p>${(() => { const miss = [...Array(40)].map((_, i) => i + 1).filter(n => e.ans[n] && e.ans[n] !== window.EXAM_KEY[n - 1]); const all = Object.values(window.BOSSES).flat(); return miss.length ? `<div style="text-align:left"><span class="kicker">What your misses tested</span>${miss.map(n => { const b = all.find(x => x[0] === n); return b ? `<div class="why"><b>#${n} (answer ${b[2]}):</b> ${esc(b[3])}${tested(b[4])}</div>` : ''; }).join('')}</div>` : ''; })()}<div class="row-btns" style="justify-content:center"><button id="er" class="btn go">Retake the exam</button></div></div>`;
     } else {
       body = `<div class="panel"><span class="kicker">Real exam conditions</span><p>40 questions, 60 minutes. Open the <a href="${window.SAMPLE_URL}">sample paper</a> and nothing else. Right <b>+7.5</b>, wrong <b>0</b>, blank <b>+1.5</b>. Cross out at least one choice before you guess!</p>
         <p class="score" id="tm">${e.start ? '' : '⏱️ 60:00'}</p><div class="row-btns"><button id="es" class="btn go">${e.start ? 'Timer running…' : 'Start the timer'}</button><button id="ed" class="btn">I'm done: grade me</button></div>
@@ -3127,7 +3205,7 @@ window.TOYS = (() => {
 
   const speedView = () => {
     if (!speed) return `${header()}<section class="stage speed" style="--lc:#4f46e5"><div class="panel done-screen"><span class="kicker">Speed round</span><p class="big">60s</p><h2>Answer as many as you can</h2><p class="note">Quick questions from levels you have opened.</p><label class="sl" style="max-width:280px;margin:10px auto"><span>Player</span><input id="pname" value="${esc(S.name || '')}" placeholder="Your name" maxlength="14"></label>${board()}<div class="row-btns" style="justify-content:center"><button class="btn go" id="sgo">Go! ▶</button><a class="btn" href="#home">Map</a></div></div></section>`;
-    if (speed.over) return `${header()}<section class="stage speed" style="--lc:#4f46e5"><div class="panel done-screen"><span class="kicker">Time!</span><p class="big">${speed.score}</p><h2>${speed.newBest ? '🏆 New personal best!' : `Best: ${S.best}`}</h2><p class="note">${speed.score} right, ${speed.wrong} wrong</p>${board()}<div class="row-btns" style="justify-content:center"><button class="btn" id="share">📣 Challenge someone</button></div><div class="row-btns" style="justify-content:center"><button class="btn go" id="sgo">Again ▶</button><a class="btn" href="#home">Map</a></div></div></section>`;
+    if (speed.over) return `${header()}<section class="stage speed" style="--lc:#4f46e5"><div class="panel done-screen"><span class="kicker">Time!</span><p class="big">${speed.score}</p><h2>${speed.newBest ? '🏆 New personal best!' : `Best: ${S.best}`}</h2><p class="note">${speed.score} right, ${speed.wrong} wrong</p>${speed.missed.length ? `<div style="text-align:left"><span class="kicker">Ideas to review</span>${[...new Set(speed.missed)].map(id => { const p = qOf(id); return `<div class="why">${p.q}<br><b>Answer ${LET[p.a]}:</b> ${p.choices[p.a]}${tested(p.tested)}</div>`; }).join('')}</div>` : ''}${board()}<div class="row-btns" style="justify-content:center"><button class="btn" id="share">📣 Challenge someone</button></div><div class="row-btns" style="justify-content:center"><button class="btn go" id="sgo">Again ▶</button><a class="btn" href="#home">Map</a></div></div></section>`;
     const [l, i] = speed.q, p = l.practice[i], left = Math.max(0, Math.ceil(60 - (Date.now() - speed.t0) / 1000));
     return `${header()}<section class="stage speed" style="--lc:#4f46e5"><div class="qtop"><span class="pill">⏱️ <span id="sleft">${left}</span>s</span><span class="pill d1">Score ${speed.score}</span>${combo > 1 ? `<span class="combo">🔥 ${combo}</span>` : ''}</div><div class="speedbar"><i id="sbar" style="width:${left / 60 * 100}%"></i></div>
       <div class="panel"><span class="kicker">Level ${l.n} · ${esc(l.title)}</span><p class="qtext">${p.q}</p>${p.code ? `<pre>${esc(p.code)}</pre>` : ''}<div class="ch">${p.choices.map((c, k) => `<button data-sk="${k}"><span class="lt">${LET[k]}</span><span>${c}</span></button>`).join('')}</div></div></section>`;
@@ -3141,7 +3219,7 @@ window.TOYS = (() => {
     const p = qOf(fixQ.id), l = L.find(x => x.id === fixQ.id.split(':')[0]), done = fixQ.pick !== undefined;
     return `${header()}<section class="stage" style="--lc:#4f46e5"><div class="lhead"><span class="disc">🔁</span><div><h1>Fix my mistakes</h1><small>${q.length} left · a miss you fix now is a point on exam day</small></div></div>
       <div class="panel"><span class="kicker">Level ${l.n} · ${esc(l.title)}</span><p class="qtext">${p.q}</p>${p.code ? `<pre>${esc(p.code)}</pre>` : ''}<div class="ch">${p.choices.map((c, k) => `<button data-fk="${k}" ${done ? 'disabled' : ''} class="${done ? (k === p.a ? 'right' : k === fixQ.pick ? 'wrong' : '') : ''}"><span class="lt">${LET[k]}</span><span>${c}</span></button>`).join('')}</div>
-      ${done ? `<div class="why"><b>${fixQ.pick === p.a ? 'Fixed! ' : 'Still a trap. It stays in your list. '}How it works:</b> ${p.why}</div><div class="row-btns"><button class="btn go" id="fnext">Next ▶</button></div>` : `<details class="more"><summary>Hint</summary><div class="hintx">💡 ${esc(p.hint)}</div></details>`}</div></section>`;
+      ${done ? `<div class="why"><b>${fixQ.pick === p.a ? 'Fixed! ' : 'Still a trap. It stays in your list. '}How it works:</b> ${p.why}</div>${tested(p.tested)}<div class="row-btns"><button class="btn go" id="fnext">Next ▶</button></div>` : `<details class="more"><summary>Hint</summary><div class="hintx">💡 ${esc(p.hint)}</div></details>`}</div></section>`;
   };
   const newMock = () => { const pool = L.map(l => ({ l, w: bosses(l).length + 1, q: l.practice.map((p, i) => p.d >= 2 ? l.id + ':' + i : null).filter(Boolean).concat(l.expert ? [l.id + ':x'] : []) })), qs = [];
     while (qs.length < 40) { const live = pool.filter(g => g.q.length), tot = live.reduce((s, g) => s + g.w, 0); if (!tot) break; let r = Math.random() * tot, g = live[0]; for (const x of live) { r -= x.w; if (r <= 0) { g = x; break; } } qs.push(g.q.splice(Math.floor(Math.random() * g.q.length), 1)[0]); }
@@ -3152,7 +3230,7 @@ window.TOYS = (() => {
     if (!m) return `${header()}<section class="stage" style="--lc:#4f46e5"><div class="panel done-screen"><span class="kicker">Mock exam</span><div class="badge">📝</div><h2>40 fresh questions · 60 minutes</h2><p>Mixed from every level, weighted like the real sample paper. Real scoring: right <b>+7.5</b>, wrong <b>0</b>, blank <b>+1.5</b>. Only answer if you can cross out at least one choice.</p>${hist}<div class="row-btns" style="justify-content:center"><button class="btn go" id="mgo">Start the clock ▶</button></div></div></section>`;
     const sc = m.done ? mockScore() : 0;
     const cards = m.qs.map((id, i) => { const p = qOf(id), l = L.find(x => x.id === id.split(':')[0]), a = m.ans[i], cls = !m.done ? '' : a === undefined ? 'blank' : a === p.a ? 'ok' : 'bad';
-      return `<div class="mq ${cls}"><div class="qtop"><span class="pill">Q${i + 1}</span>${m.done ? `<a class="pill" href="#level-${l.n}">L${l.n}</a>` : ''}</div><p class="qtext">${p.q}</p>${p.code ? `<pre>${esc(p.code)}</pre>` : ''}<div class="ch">${p.choices.map((c, k) => `<button data-mq="${i}" data-mk="${k}" ${m.done ? 'disabled' : ''} class="${m.done ? (k === p.a ? 'right' : k === a ? 'wrong' : '') : a === k ? 'on' : ''}"><span class="lt">${LET[k]}</span><span>${c}</span></button>`).join('')}</div>${m.done && cls !== 'ok' ? `<div class="why"><b>How it works:</b> ${p.why}</div>` : ''}</div>`; }).join('');
+      return `<div class="mq ${cls}"><div class="qtop"><span class="pill">Q${i + 1}</span>${m.done ? `<a class="pill" href="#level-${l.n}">L${l.n}</a>` : ''}</div><p class="qtext">${p.q}</p>${p.code ? `<pre>${esc(p.code)}</pre>` : ''}<div class="ch">${p.choices.map((c, k) => `<button data-mq="${i}" data-mk="${k}" ${m.done ? 'disabled' : ''} class="${m.done ? (k === p.a ? 'right' : k === a ? 'wrong' : '') : a === k ? 'on' : ''}"><span class="lt">${LET[k]}</span><span>${c}</span></button>`).join('')}</div>${m.done ? (cls !== 'ok' ? `<div class="why"><b>How it works:</b> ${p.why}</div>` : '') + tested(p.tested) : ''}</div>`; }).join('');
     const right = m.done ? m.qs.filter((id, i) => m.ans[i] === qOf(id).a).length : 0, blank = m.done ? m.qs.filter((_, i) => m.ans[i] === undefined).length : 0;
     return `${header()}<section class="stage" style="--lc:#4f46e5"><div class="lhead"><span class="disc">📝</span><div><h1>Mock exam</h1><small>${m.done ? 'Results' : 'Tap a choice again to clear it'}</small></div></div>
       ${m.done ? `<div class="panel done-screen"><p class="score">${sc} / 300</p><p class="note">${right} right · ${40 - right - blank} wrong · ${blank} blank</p>${hist}<div class="row-btns" style="justify-content:center"><button class="btn go" id="mnew">New mock ▶</button></div></div>` : `<div class="mtimer"><span class="pill">⏱️ <span id="mt">60:00</span></span><button class="btn go" id="mgr">Grade me</button></div>`}
@@ -3207,8 +3285,8 @@ window.TOYS = (() => {
   app.addEventListener('click', (ev) => {
     const b = ev.target.closest('button'); if (!b) return;
     const m = location.hash.match(/^#level-(\d+)$/), l = m && L.find(x => x.n === +m[1]);
-    if (b.id === 'sgo') { const pn = document.getElementById('pname'); if (pn) S.name = pn.value.trim().slice(0, 14); speed = { t0: Date.now(), score: 0, wrong: 0 }; combo = 0; nextSpeed(); sfx.click(); render(); return; }
-    if (b.dataset.sk !== undefined && speed && !speed.over) { const [l, i] = speed.q, ok = +b.dataset.sk === l.practice[i].a; b.classList.add(ok ? 'right' : 'wrong'); if (!ok) b.closest('.ch').children[l.practice[i].a].classList.add('right'); b.closest('.ch').querySelectorAll('button').forEach(x => x.disabled = true); if (ok) { speed.score++; combo++; xpop(b, 1); sfx.ok(); } else { speed.wrong++; combo = 0; sfx.bad(); } mark(); save(); setTimeout(() => { if (speed && !speed.over) { nextSpeed(); render(); } }, ok ? 350 : 1100); return; }
+    if (b.id === 'sgo') { const pn = document.getElementById('pname'); if (pn) S.name = pn.value.trim().slice(0, 14); speed = { t0: Date.now(), score: 0, wrong: 0, missed: [] }; combo = 0; nextSpeed(); sfx.click(); render(); return; }
+    if (b.dataset.sk !== undefined && speed && !speed.over) { const [l, i] = speed.q, ok = +b.dataset.sk === l.practice[i].a; b.classList.add(ok ? 'right' : 'wrong'); if (!ok) b.closest('.ch').children[l.practice[i].a].classList.add('right'); b.closest('.ch').querySelectorAll('button').forEach(x => x.disabled = true); if (ok) { speed.score++; combo++; xpop(b, 1); sfx.ok(); } else { speed.wrong++; speed.missed.push(l.id + ':' + i); combo = 0; sfx.bad(); } mark(); save(); setTimeout(() => { if (speed && !speed.over) { nextSpeed(); render(); } }, ok ? 350 : 1100); return; }
     if (b.id === 'share') { const t = `${S.name || 'I'} scored ${speed ? speed.score : S.best} in the Bitsy AI speed round. Beat that.`; if (navigator.share) navigator.share({ text: t }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => { b.textContent = 'Copied! Paste it in a message'; }); return; }
     if (b.dataset.fk !== undefined && fixQ && fixQ.pick === undefined) { const p = qOf(fixQ.id); fixQ.pick = +b.dataset.fk; if (fixQ.pick === p.a) { S.fixed[fixQ.id] = 1; combo++; xpop(b, 1); confetti(); sfx.ok(); } else { combo = 0; sfx.bad(); } mark(); save(); render(true); return; }
     if (b.id === 'fnext') { fixQ = null; render(); return; }
@@ -3217,6 +3295,7 @@ window.TOYS = (() => {
     if (b.id === 'mgr' && S.mock) { S.mock.done = true; S.mocks.push(mockScore()); mark(); save(); confetti(80); sfx.win(); render(); return; }
     if (b.id === 'mnew') { S.mock = null; save(); render(); return; }
     if (b.dataset.lab !== undefined) { labAct(b.dataset.lab); return; }
+    if (b.dataset.say && !S.done[b.dataset.say]) { S.done[b.dataset.say] = { ok: true, xp: 10, say: true }; mark(); save(); xpop(b, 10); confetti(); sfx.ok(); render(true); return; }
     if (b.id === 'mute') { S.mute = !S.mute; save(); b.textContent = S.mute ? '🔇' : '🔊'; return; }
     if (b.dataset.go !== undefined && l) { S.step[l.id] = +b.dataset.go; save(); sfx.click(); render(); if (steps(l)[+b.dataset.go].k === 'end') { confetti(70); sfx.win(); } return; }
     const panel = b.closest('.panel[data-id]');
